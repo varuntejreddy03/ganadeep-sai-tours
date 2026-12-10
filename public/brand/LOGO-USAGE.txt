@@ -1,0 +1,21 @@
+GANADEEP SAI TOURS - LOGO KIT
+Brand colors: Navy #0B1F3A  |  Gold #C9A227
+
+WHERE TO USE
+logo-horizontal.svg        -> Website header / navbar (light background)
+logo-horizontal-white.svg  -> Header on dark/navy or over hero image
+logo-full.svg              -> About section, invoices, visiting cards (light bg)
+logo-full-white.svg        -> Footer on navy (transparent bg)
+logo-full-on-navy.png      -> Ready image with navy background
+logo-icon.svg / -white     -> Emblem only (loaders, watermark, small spots)
+social-profile.png         -> Instagram / WhatsApp / Facebook DP (1080x1080)
+og-image.png               -> Link preview when the site is shared (1200x630)
+favicon.ico, favicon.svg, favicon-16/32.png, apple-touch-icon.png,
+android-chrome-192/512.png -> Browser tab + phone home-screen icons
+
+PASTE INSIDE <head> (files in /public root):
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0B1F3A">
+<meta property="og:image" content="/og-image.png">

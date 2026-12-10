@@ -1,0 +1,263 @@
+@import "@fontsource/cinzel/600.css";
+@import "@fontsource/cinzel/700.css";
+@import "@fontsource/cinzel/800.css";
+@import "@fontsource/inter/400.css";
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand navy scale — primary #0B1F3A */
+  --color-navy-50: #eef2f7;
+  --color-navy-100: #d7e0ec;
+  --color-navy-200: #b0c2d8;
+  --color-navy-300: #7f9cbd;
+  --color-navy-400: #4d779e;
+  --color-navy-500: #2c5a86;
+  --color-navy-600: #1a4066;
+  --color-navy-700: #123152;
+  --color-navy-800: #0b1f3a;
+  --color-navy-900: #081728;
+  --color-navy-950: #050f1c;
+
+  /* Brand gold scale — primary #C9A227, light #E3C766 */
+  --color-gold-100: #faf3d7;
+  --color-gold-200: #f3e5a6;
+  --color-gold-300: #e3c766;
+  --color-gold-400: #d4af37;
+  --color-gold-500: #c9a227;
+  --color-gold-600: #a9861f;
+  --color-gold-700: #86681a;
+
+  --color-cream: #f8f6f1;
+  --color-ink: #1a1a1a;
+
+  /* shadcn semantic tokens (Tailwind v4 CSS-first) */
+  --color-background: #f8f6f1;
+  --color-foreground: #1a1a1a;
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a1a;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1a1a1a;
+  --color-primary: #0b1f3a;
+  --color-primary-foreground: #f8f6f1;
+  --color-secondary: #eef2f7;
+  --color-secondary-foreground: #0b1f3a;
+  --color-muted: #ece9e0;
+  --color-muted-foreground: #5b6472;
+  --color-accent: #c9a227;
+  --color-accent-foreground: #0b1f3a;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #ffffff;
+  --color-border: #e3ddd0;
+  --color-input: #e3ddd0;
+  --color-ring: #c9a227;
+
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-navy-800;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-500);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-gold-500);
+    color: var(--color-navy-950);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* shadcn-style enter/exit animations (Tailwind v4 CSS-first).
+   Radix Presence only waits for `animationend`, so exit states need real
+   keyframe animations — pure transitions would be cut short on unmount. */
+@theme {
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-overlay-in: overlay-in 0.2s ease-out;
+  --animate-overlay-out: overlay-out 0.15s ease-in;
+  --animate-dialog-in: dialog-in 0.2s ease-out;
+  --animate-dialog-out: dialog-out 0.15s ease-in;
+  --animate-sheet-in-right: sheet-in-right 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-sheet-out-right: sheet-out-right 0.25s ease-in;
+  --animate-sheet-in-left: sheet-in-left 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-sheet-out-left: sheet-out-left 0.25s ease-in;
+  --animate-sheet-in-top: sheet-in-top 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-sheet-out-top: sheet-out-top 0.25s ease-in;
+  --animate-sheet-in-bottom: sheet-in-bottom 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-sheet-out-bottom: sheet-out-bottom 0.25s ease-in;
+  --animate-popover-in: popover-in 0.15s ease-out;
+  --animate-popover-out: popover-out 0.15s ease-in;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @keyframes overlay-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes overlay-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes dialog-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes dialog-out {
+    from {
+      opacity: 1;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  @keyframes sheet-in-right {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes sheet-out-right {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes sheet-in-left {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+  @keyframes sheet-out-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+  @keyframes sheet-in-top {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes sheet-out-top {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-100%);
+    }
+  }
+  @keyframes sheet-in-bottom {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  @keyframes sheet-out-bottom {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes popover-in {
+    from {
+      opacity: 0;
+      scale: 0.96;
+    }
+    to {
+      opacity: 1;
+      scale: 1;
+    }
+  }
+  @keyframes popover-out {
+    from {
+      opacity: 1;
+      scale: 1;
+    }
+    to {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+}
