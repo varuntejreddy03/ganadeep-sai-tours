@@ -1,2 +1,2 @@
 export const HERO_PHOTO =
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Budhha_Statue_at_Hussain_Sagar_Lake_Hyderabad.jpg/1280px-Budhha_Statue_at_Hussain_Sagar_Lake_Hyderabad.jpg";
+  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Long_Exposure_shot_of_Nehru_Outer_ring_road_towards_Gachibowli.jpg/1280px-Long_Exposure_shot_of_Nehru_Outer_ring_road_towards_Gachibowli.jpg";
