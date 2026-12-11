@@ -5,24 +5,30 @@ import { CtaBanner } from "../components/sections/CtaBanner";
 import { CTAButtons } from "../components/shared/CTAButtons";
 import { SectionHeading } from "../components/shared/SectionHeading";
 import { site } from "../data/site";
-import { getPackage } from "../data/packages";
+import { fleet } from "../data/fleet";
+import { getPackage, packages } from "../data/packages";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "../components/ui/accordion";
+import { ArrowLeft } from "lucide-react";
+import { HowItWorks } from "../components/sections/HowItWorks";
+import { PageHero } from "../components/shared/PageHero";
+import { PackageCard } from "../components/shared/PackageCard";
+import { buttonVariants } from "../components/ui/button";
 
 const ogImage = `${site.siteUrl}/og-image.png`;
 
 export const meta: MetaFunction = ({ params }) => {
   const pkg = getPackage(params.slug ?? "");
   const title = pkg
-    ? `${pkg.title} (${pkg.duration}) | Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad`
-    : "Tour Package | Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad";
+    ? `${pkg.title} (${pkg.duration}) | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad`
+    : "Tour Package | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
   const description = pkg
-    ? `${pkg.title} — ${pkg.duration} tour package from Hyderabad with vehicle and driver. ${pkg.highlights.slice(0, 3).join(", ")}. Enquire on Call or WhatsApp for the fare.`
-    : "Tour packages from Hyderabad with vehicle, driver and a planned itinerary — Ganadeep Sai Tours & Travels.";
+    ? `${pkg.title}, ${pkg.duration} tour package from Hyderabad with vehicle and driver. ${pkg.highlights.slice(0, 3).join(", ")}. Enquire on Call or WhatsApp for the fare.`
+    : "Tour packages from Hyderabad with vehicle, driver and a planned itinerary, Ganadeep Sai Tours & Travels.";
   const canonical = pkg
     ? `${site.siteUrl}/packages/${pkg.slug}`
     : `${site.siteUrl}/packages`;
@@ -78,7 +84,7 @@ export default function PackageDetail() {
           itemListElement: pkg.itinerary.map((stop, index) => ({
             "@type": "ListItem",
             position: index + 1,
-            name: `${stop.day} — ${stop.title}`,
+            name: `${stop.day}, ${stop.title}`,
             description: stop.text,
           })),
         },
@@ -97,59 +103,35 @@ export default function PackageDetail() {
   const whatsappMessage = `Hello Ganadeep Sai Tours, I want to enquire about the ${pkg.title} package (${pkg.duration}). Please share the details and fare.`;
 
   return (
-    <div className="pb-20 md:pb-0">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="relative overflow-hidden bg-navy-900">
-        {/* TODO: replace with client photos */}
-        <img
-          src={pkg.image}
-          alt={pkg.imageAlt}
-          width={1200}
-          height={800}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-navy-800/50 to-navy-950/80"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-          <p className="text-sm font-semibold text-gold-300">
-            <Link to="/packages" className="underline underline-offset-4 hover:text-gold-200">
-              Tour Packages
-            </Link>
-            {" / "}
-            {pkg.title}
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight font-bold text-balance text-white md:text-5xl">
-            {pkg.title}
-          </h1>
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3 py-1.5 text-sm font-semibold text-navy-900">
-              <Clock className="h-4 w-4" aria-hidden="true" />
-              {pkg.duration}
-            </span>
-            <span className="inline-flex items-center rounded-full border border-white/40 bg-white/10 px-3 py-1.5 text-sm font-semibold text-white">
-              {pkg.startingPrice
-                ? `Starting ₹${pkg.startingPrice.toLocaleString("en-IN")}`
-                : "Get Quote"}
-            </span>
-          </div>
-          <CTAButtons
-            whatsappMessage={whatsappMessage}
-            size="lg"
-            className="mt-8"
-          />
-        </div>
-      </section>
+      <PageHero
+        title={pkg.title}
+        image={pkg.image}
+        alt={pkg.imageAlt}
+        message={whatsappMessage}
+      >
+        <Link to="/packages" className={buttonVariants({ variant: "secondary" })}>
+          <ArrowLeft aria-hidden="true" />
+          All packages
+        </Link>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-3 py-1.5 text-sm font-semibold text-navy-900">
+          <Clock className="size-4" aria-hidden="true" />
+          {pkg.duration}
+        </span>
+        {pkg.startingPrice ? (
+          <span className="text-sm font-semibold text-white tabular-nums">
+            From ₹{pkg.startingPrice.toLocaleString("en-IN")}
+          </span>
+        ) : null}
+      </PageHero>
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         <SectionHeading
           align="left"
-          eyebrow="Trip highlights"
           title="What makes this trip special"
         />
         <ul className="grid gap-3 sm:grid-cols-2">
@@ -168,11 +150,10 @@ export default function PackageDetail() {
       </section>
 
       <section className="bg-white py-14 md:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_24rem] lg:items-start lg:px-8">
+          <div>
           <SectionHeading
-            eyebrow="Day-wise plan"
             title="Your itinerary"
-            description="A popular plan for this trip — we can slow it down, add places or change the timings to suit your group."
           />
           <ol className="relative space-y-8 border-l-2 border-gold-200 pl-6">
             {pkg.itinerary.map((stop) => (
@@ -181,7 +162,7 @@ export default function PackageDetail() {
                   aria-hidden="true"
                   className="absolute top-1 -left-[2.2rem] h-4 w-4 rounded-full border-2 border-gold-500 bg-gold-300"
                 />
-                <p className="text-xs font-semibold tracking-[0.15em] text-gold-600 uppercase">
+                <p className="text-sm font-semibold text-gold-700">
                   {stop.day}
                 </p>
                 <h3 className="mt-1 font-display text-xl font-bold text-navy-800">
@@ -193,14 +174,31 @@ export default function PackageDetail() {
               </li>
             ))}
           </ol>
+          </div>
+          <aside className="rounded-2xl border border-border bg-cream p-6 lg:sticky lg:top-28">
+            <h3 className="text-22 font-bold">Trip at a glance</h3>
+            <p className="mt-2 text-base text-muted-foreground">
+              {pkg.duration}, starting from Hyderabad.
+            </p>
+            <h4 className="mt-6 font-semibold text-navy-800">Pick a vehicle by group size</h4>
+            <ul className="mt-2 divide-y divide-border">
+              {fleet.map((vehicle) => (
+                <li key={vehicle.slug} className="flex justify-between gap-4 py-2 text-sm">
+                  <span>{vehicle.name}</span>
+                  <span className="text-muted-foreground">{vehicle.seatsLabel} seats</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6">
+              <CTAButtons whatsappMessage={`Hi, I want to ask the fare for the ${pkg.title} tour.`} />
+            </div>
+          </aside>
         </div>
       </section>
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         <SectionHeading
-          eyebrow="Clear before you book"
-          title="What is included — and what is not"
-          description="We say upfront what the package covers, so there are no surprises at the end of the trip."
+          title="What is included, and what is not"
         />
         <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-border bg-white p-6 md:p-8">
@@ -237,9 +235,8 @@ export default function PackageDetail() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 pb-14 sm:px-6 md:pb-20 lg:px-8">
+      <section className="mx-auto max-w-3xl px-4 pb-14 sm:px-6 md:pb-28 lg:px-8">
         <SectionHeading
-          eyebrow="Good to know"
           title={`Questions about ${pkg.title}`}
         />
         <Accordion type="single" collapsible className="w-full">
@@ -267,6 +264,20 @@ export default function PackageDetail() {
             size="lg"
             className="mt-6 justify-center"
           />
+        </div>
+      </section>
+
+      <HowItWorks />
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+        <SectionHeading title="More trips" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {packages
+            .filter((other) => other.slug !== pkg.slug)
+            .slice(0, 3)
+            .map((other) => (
+              <PackageCard key={other.slug} pkg={other} />
+            ))}
         </div>
       </section>
 

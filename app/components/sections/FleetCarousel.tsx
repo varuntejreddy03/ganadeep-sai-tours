@@ -1,66 +1,29 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useRef } from "react";
-import { useReducedMotion } from "motion/react";
+import { Snowflake } from "lucide-react";
 import { fleet } from "../../data/fleet";
-import { Button } from "../ui/button";
 import { FleetCard } from "../shared/FleetCard";
+import { Reveal } from "../shared/Reveal";
 import { SectionHeading } from "../shared/SectionHeading";
 
+/** Swipes sideways on phones, a grid from tablet up. */
 export function FleetCarousel() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
-
-  const scrollBy = (direction: 1 | -1) => {
-    trackRef.current?.scrollBy({
-      left: direction * 360,
-      behavior: reduceMotion ? "auto" : "smooth",
-    });
-  };
-
   return (
-    <section className="bg-white py-16 md:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <SectionHeading
-            align="left"
-            eyebrow="Our fleet"
-            title="Clean, well-kept vehicles for every group size"
-            description="Every vehicle is AC, cleaned before each trip and driven by a verified local driver."
-          />
-          <div className="mb-8 hidden gap-2 md:mb-12 md:flex">
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              onClick={() => scrollBy(-1)}
-              aria-label="Scroll fleet backwards"
-            >
-              <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              size="icon"
-              onClick={() => scrollBy(1)}
-              aria-label="Scroll fleet forwards"
-            >
-              <ChevronRight className="h-5 w-5" aria-hidden="true" />
-            </Button>
-          </div>
+    <section className="bg-cream py-18 md:py-28">
+      <div className="wrap">
+        <SectionHeading title="Choose your vehicle">
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-4 py-1.5 text-sm font-medium text-navy-800">
+            <Snowflake className="size-4" aria-hidden="true" />
+            All vehicles are air-conditioned
+          </p>
+        </SectionHeading>
+        <div className="no-scrollbar -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 py-2 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:px-0 lg:grid-cols-3">
+          {fleet.map((vehicle, index) => (
+            <article key={vehicle.slug} className="w-5/6 shrink-0 snap-start md:w-auto">
+              <Reveal delay={(index % 3) * 60} className="h-full">
+                <FleetCard vehicle={vehicle} />
+              </Reveal>
+            </article>
+          ))}
         </div>
-      </div>
-      <div
-        ref={trackRef}
-        className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-4 pb-2 sm:px-6 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
-      >
-        {fleet.map((vehicle) => (
-          <article
-            key={vehicle.slug}
-            className="w-[85%] shrink-0 snap-start sm:w-[380px]"
-          >
-            <FleetCard vehicle={vehicle} />
-          </article>
-        ))}
       </div>
     </section>
   );

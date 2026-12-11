@@ -1,85 +1,70 @@
-import { Luggage, MessageCircle, Phone, Snowflake, Users } from "lucide-react";
+import { ArrowRight, Check, Luggage, Users } from "lucide-react";
 import type { FleetVehicle } from "../../data/fleet";
-import { cn } from "../../lib/utils";
-import { buildWhatsAppLink, callLink } from "../../lib/whatsapp";
-import { buttonVariants } from "../ui/button";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../ui/card";
+import { sized, srcSet } from "../../lib/image";
+import { buildWhatsAppLink } from "../../lib/whatsapp";
+import { Card } from "../ui/card";
 
-export function FleetCard({ vehicle }: { vehicle: FleetVehicle }) {
-  const whatsappMessage = `Hello Ganadeep Sai Tours, I want to enquire about the ${vehicle.name} (${vehicle.models}). Please share the fare details.`;
-
+export function FleetCard({ vehicle, detailed }: { vehicle: FleetVehicle; detailed?: boolean }) {
   return (
-    <Card className="flex h-full flex-col overflow-hidden rounded-2xl pt-0 transition-shadow duration-300 hover:shadow-lg">
-      <div className="relative">
+    <Card className="group flex h-full flex-col overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-2xl">
+      <div className="relative aspect-4/3 overflow-hidden">
         {/* TODO: replace with client photos */}
         <img
-          src={vehicle.image}
+          src={sized(vehicle.image, 500)}
+          srcSet={srcSet(vehicle.image)}
+          sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 85vw"
           alt={vehicle.imageAlt}
-          width={1200}
-          height={800}
+          width={960}
+          height={720}
           loading="lazy"
-          className="h-48 w-full object-cover"
+          className="graded h-full w-full object-cover transition-transform duration-200 group-hover:scale-104"
         />
-        {vehicle.ac ? (
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full bg-navy-800/90 px-2.5 py-1 text-xs font-semibold text-white">
-            <Snowflake className="h-3.5 w-3.5" aria-hidden="true" />
-            AC
-          </span>
-        ) : null}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-navy-950/30 to-transparent" />
       </div>
-      <CardHeader className="pb-1">
-        <CardTitle className="font-display text-xl leading-snug">
-          {vehicle.name}
-        </CardTitle>
-        <p className="text-sm text-muted-foreground">{vehicle.models}</p>
-      </CardHeader>
-      <CardContent className="grow space-y-3">
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink">
-          <span className="inline-flex items-center gap-1.5">
-            <Users className="h-4 w-4 text-gold-600" aria-hidden="true" />
-            {vehicle.seatsLabel} seater
+      <div className="flex grow flex-col gap-3 p-6">
+        <div>
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="text-xl font-bold">{vehicle.name}</h3>
+            {vehicle.onRequest ? (
+              <span className="rounded-full border border-border px-3 py-1 text-sm text-navy-800">
+                On request
+              </span>
+            ) : null}
+          </div>
+          {vehicle.models ? <p className="text-sm text-muted-foreground">{vehicle.models}</p> : null}
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-sm font-medium text-navy-800">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 whitespace-nowrap">
+            <Users className="size-4" aria-hidden="true" />
+            {vehicle.seatsLabel} seats
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Luggage className="h-4 w-4 text-gold-600" aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 whitespace-nowrap">
+            <Luggage className="size-4" aria-hidden="true" />
             {vehicle.bags} bags
           </span>
+          <a
+            href={buildWhatsAppLink(`Hi, I want to ask the fare for the ${vehicle.name}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Ask fare on WhatsApp for the ${vehicle.name}`}
+            className="ml-auto inline-flex items-center gap-1 py-1 font-semibold whitespace-nowrap transition-colors duration-200 hover:text-gold-700"
+          >
+            Ask fare
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
         </div>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          <span className="font-semibold text-navy-800">Best for: </span>
-          {vehicle.bestFor}
-        </p>
-        <p className="text-sm font-semibold text-navy-800">
-          {vehicle.startingPrice
-            ? `Starting ₹${vehicle.startingPrice.toLocaleString("en-IN")}`
-            : "Call for best price"}
-        </p>
-      </CardContent>
-      <CardFooter className="gap-2">
-        <a
-          href={callLink()}
-          className={cn(
-            buttonVariants({ variant: "outline", size: "sm" }),
-            "flex-1",
-          )}
-          aria-label={`Call to book the ${vehicle.name}`}
-        >
-          <Phone className="h-4 w-4" aria-hidden="true" />
-          Call
-        </a>
-        <a
-          href={buildWhatsAppLink(whatsappMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(
-            buttonVariants({ variant: "default", size: "sm" }),
-            "flex-1 bg-gold-500 font-semibold text-navy-900 hover:bg-gold-300",
-          )}
-          aria-label={`Enquire about the ${vehicle.name} on WhatsApp`}
-        >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" />
-          WhatsApp
-        </a>
-      </CardFooter>
+        <p className="text-15 text-muted-foreground">{vehicle.bestFor}</p>
+        {detailed ? (
+          <ul className="space-y-2 border-t border-border pt-3 text-sm">
+            {vehicle.features.map((feature) => (
+              <li key={feature} className="flex items-start gap-2">
+                <Check className="mt-0.5 size-4 shrink-0 text-gold-700" aria-hidden="true" />
+                {feature}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
     </Card>
   );
 }

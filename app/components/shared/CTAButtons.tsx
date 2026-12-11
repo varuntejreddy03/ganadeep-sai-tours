@@ -7,7 +7,7 @@ type ButtonSize = "default" | "lg";
 
 export function CallButton({
   phone,
-  label = "Call Now",
+  label = "Call now",
   size = "default",
   className,
 }: {
@@ -49,7 +49,7 @@ export function WhatsAppButton({
       rel="noopener noreferrer"
       className={cn(
         buttonVariants({ variant: "outline", size }),
-        "border-navy-800 bg-navy-800 font-semibold text-white hover:bg-navy-700 hover:text-white",
+        "border-white/40 bg-navy-800 font-semibold text-white hover:bg-navy-700 hover:text-white",
         className,
       )}
     >

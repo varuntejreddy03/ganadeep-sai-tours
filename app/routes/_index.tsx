@@ -1,20 +1,16 @@
 import type { MetaFunction } from "react-router";
 import { CtaBanner } from "../components/sections/CtaBanner";
-import { FaqSection } from "../components/sections/FaqSection";
 import { FleetCarousel } from "../components/sections/FleetCarousel";
 import { Hero } from "../components/sections/Hero";
 import { HowItWorks } from "../components/sections/HowItWorks";
 import { PackagesGrid } from "../components/sections/PackagesGrid";
 import { ServicesGrid } from "../components/sections/ServicesGrid";
-import { Stats } from "../components/sections/Stats";
-import { Testimonials } from "../components/sections/Testimonials";
-import { WhyChooseUs } from "../components/sections/WhyChooseUs";
-import { faqs, site } from "../data/site";
+import { site } from "../data/site";
 
 const title =
-  "Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad";
+  "Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
 const description =
-  "Car rental in KPHB & Kukatpally, cabs in Hyderabad, tempo traveller hire, Hyderabad airport cab and outstation trips — plus Tirupati, Srisailam & Goa tour packages. Trusted drivers, clean AC vehicles, open 24/7.";
+  "Car rental in KPHB & Kukatpally, cabs in Hyderabad, tempo traveller hire, Hyderabad airport cab and outstation trips, plus Tirupati, Srisailam & Goa tour packages. Open 24/7.";
 const ogImage = `${site.siteUrl}/og-image.png`;
 
 export const meta: MetaFunction = () => [
@@ -43,7 +39,6 @@ const jsonLd = {
       url: site.siteUrl,
       telephone: site.primaryPhone,
       email: site.email,
-      priceRange: "₹₹",
       address: {
         "@type": "PostalAddress",
         streetAddress: "KPHB Colony",
@@ -55,15 +50,7 @@ const jsonLd = {
       logo: `${site.siteUrl}/brand/logo-full.png`,
       image: ogImage,
       sameAs: [site.instagram].filter((href) => href.trim() !== ""),
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: faqs.map((faq) => ({
-        "@type": "Question",
-        name: faq.q,
-        acceptedAnswer: { "@type": "Answer", text: faq.a },
-      })),
-    },
+    }
   ],
 };
 
@@ -75,14 +62,11 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <Stats />
+      
       <ServicesGrid />
       <FleetCarousel />
       <PackagesGrid />
-      <WhyChooseUs />
       <HowItWorks />
-      <Testimonials />
-      <FaqSection />
       <CtaBanner />
     </>
   );

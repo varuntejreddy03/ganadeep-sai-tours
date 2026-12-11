@@ -3,11 +3,15 @@ import { SectionHeading } from "../components/shared/SectionHeading";
 import { ServiceCard } from "../components/shared/ServiceCard";
 import { site } from "../data/site";
 import { services } from "../data/services";
+import { CtaBanner } from "../components/sections/CtaBanner";
+import { HowItWorks } from "../components/sections/HowItWorks";
+import { FaqList } from "../components/shared/FaqList";
+import { PageHero } from "../components/shared/PageHero";
 
 const title =
-  "Services | Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad";
+  "Services | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
 const description =
-  "Local cab rentals, outstation trips, Hyderabad airport pickup & drop, tempo traveller hire, tour packages, pilgrimage tours, corporate transport and wedding cars — all from KPHB Colony, Hyderabad, 24/7.";
+  "Local cab rentals, outstation trips, Hyderabad airport pickup & drop, tempo traveller hire, tour packages, pilgrimage tours, corporate transport and wedding cars, all from KPHB Colony, Hyderabad, 24/7.";
 const canonical = `${site.siteUrl}/services`;
 const ogImage = `${site.siteUrl}/og-image.png`;
 
@@ -29,7 +33,7 @@ export const meta: MetaFunction = () => [
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Services — Ganadeep Sai Tours & Travels",
+  name: "Services, Ganadeep Sai Tours & Travels",
   itemListElement: services.map((service, index) => ({
     "@type": "ListItem",
     position: index + 1,
@@ -41,38 +45,31 @@ const jsonLd = {
 
 export default function Services() {
   return (
-    <div className="pb-20 md:pb-0">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="bg-navy-800 py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-[0.2em] text-gold-300 uppercase">
-            Our services
-          </p>
-          <h1 className="mt-3 max-w-2xl font-display text-4xl leading-tight font-bold text-balance text-white md:text-5xl">
-            Cabs, tempo travellers &amp; tours — one call covers it all
-          </h1>
-          <p className="mt-4 max-w-2xl leading-relaxed text-white/75">
-            From a quick airport run to a week-long family holiday, every
-            service includes a clean AC vehicle, a verified local driver and
-            a fare quoted upfront on call or WhatsApp.
-          </p>
-        </div>
-      </section>
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-        <SectionHeading
-          eyebrow="What we do"
-          title="Choose the service that fits your trip"
-          description="Tap any service to see what is included, which vehicles fit best, and answers to the questions travellers ask most."
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <PageHero
+        title="Cabs, tempo travellers and tours"
+        text="Local, outstation, airport, group and event travel from KPHB Colony, Hyderabad. Open 24/7."
+        image="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Force_Traveller_Luxury.jpg/1280px-Force_Traveller_Luxury.jpg"
+        message="Hello Ganadeep Sai Tours, I want to enquire about your services."
+      />
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+        <SectionHeading title="Choose a service" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
             <ServiceCard key={service.slug} service={service} />
           ))}
         </div>
       </section>
+      <HowItWorks />
+      <FaqList
+        title="Before you book"
+        items={services.slice(0, 5).map((service) => service.faqs[0])}
+      />
+      <CtaBanner />
     </div>
   );
 }

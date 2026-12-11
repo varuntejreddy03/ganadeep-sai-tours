@@ -1,19 +1,17 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { format } from "date-fns";
-import { CalendarDays, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 import type { MetaFunction } from "react-router";
 import { fleet } from "../data/fleet";
 import { site } from "../data/site";
-import { cn } from "../lib/utils";
+import { indianMobile } from "../lib/phone";
+import { formatDate, setMinToday, travelDate } from "../lib/date";
 import { buildWhatsAppLink, telLink } from "../lib/whatsapp";
 import { Button } from "../components/ui/button";
-import { Calendar } from "../components/ui/calendar";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { Input } from "../components/ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "../components/ui/popover";
 import {
   Select,
   SelectContent,
@@ -22,11 +20,17 @@ import {
   SelectValue,
 } from "../components/ui/select";
 import { Textarea } from "../components/ui/textarea";
+import { HowItWorks } from "../components/sections/HowItWorks";
+import { FaqList } from "../components/shared/FaqList";
+import { PageHero } from "../components/shared/PageHero";
+import { services } from "../data/services";
+import { buttonVariants } from "../components/ui/button";
+import { cn } from "../lib/utils";
 
 const title =
-  "Contact Us | Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad";
+  "Contact Us | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
 const description =
-  "Contact Ganadeep Sai Tours & Travels in KPHB Colony, Hyderabad — call or WhatsApp us 24/7 for cab bookings, tempo traveller hire and tour packages. Send an enquiry and we reply with the fare in minutes.";
+  "Contact Ganadeep Sai Tours & Travels in KPHB Colony, Hyderabad, call or WhatsApp us 24/7 for cab bookings, tempo traveller hire and tour packages. Send an enquiry and we reply with the fare.";
 const canonical = `${site.siteUrl}/contact`;
 const ogImage = `${site.siteUrl}/og-image.png`;
 
@@ -85,17 +89,11 @@ const tripTypeLabels: Record<TripType, string> = {
 
 const enquirySchema = z.object({
   name: z.string().trim().min(2, "Please enter your name"),
-  phone: z
-    .string()
-    .trim()
-    .regex(
-      /^(?:\+91[\s-]?|0)?[6-9]\d{9}$/,
-      "Enter a valid 10-digit Indian mobile number",
-    ),
+  phone: indianMobile,
   tripType: z.enum(["local", "outstation", "airport", "tour"]),
   pickup: z.string().trim().min(1, "Please enter a pickup location"),
   drop: z.string().trim().optional(),
-  date: z.date({ error: "Please choose a travel date" }),
+  date: travelDate,
   vehicle: z.string().min(1, "Please choose a vehicle"),
   message: z.string().trim().optional(),
 });
@@ -104,7 +102,7 @@ type EnquiryValues = z.infer<typeof enquirySchema>;
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="mt-1 text-xs font-medium text-destructive">{message}</p>;
+  return <p role="alert" className="mt-1 text-sm font-medium text-destructive">{message}</p>;
 }
 
 export default function Contact() {
@@ -122,7 +120,7 @@ export default function Contact() {
       tripType: "local",
       pickup: "",
       drop: "",
-      date: undefined,
+      date: "",
       vehicle: "Any vehicle",
       message: "",
     },
@@ -139,7 +137,7 @@ export default function Contact() {
     ];
     if (values.drop) lines.push(`Drop: ${values.drop}`);
     lines.push(
-      `Date: ${format(values.date, "PPP")}`,
+      `Date: ${formatDate(values.date)}`,
       `Vehicle: ${values.vehicle}`,
       `Name: ${values.name}`,
       `Phone: ${values.phone}`,
@@ -150,26 +148,16 @@ export default function Contact() {
   };
 
   return (
-    <div className="pb-20 md:pb-0">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="bg-navy-800 py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-[0.2em] text-gold-300 uppercase">
-            Contact us
-          </p>
-          <h1 className="mt-3 max-w-2xl font-display text-4xl leading-tight font-bold text-balance text-white md:text-5xl">
-            Talk to us — we&apos;re awake when you are
-          </h1>
-          <p className="mt-4 max-w-2xl leading-relaxed text-white/75">
-            Call, WhatsApp, or send the enquiry form below. Share your
-            pickup, drop, date and vehicle — we reply on WhatsApp with the
-            fare, usually within minutes.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Call or WhatsApp us"
+        text="Share your pickup, drop, date and vehicle, and we reply with the fare. Open 24/7."
+        image="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Srisailam_Dam_%28Perspective%29.jpg/1280px-Srisailam_Dam_%28Perspective%29.jpg"
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
@@ -178,7 +166,7 @@ export default function Contact() {
               <CardHeader className="pb-2">
                 <CardTitle className="flex items-center gap-2 font-display text-xl">
                   <Phone className="h-5 w-5 text-gold-600" aria-hidden="true" />
-                  Call us — 24/7
+                  Call us, 24/7
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-2">
@@ -186,15 +174,15 @@ export default function Contact() {
                   <p key={phone}>
                     <a
                       href={telLink(phone)}
-                      className="text-base font-semibold text-navy-800 underline decoration-gold-500/60 underline-offset-4 hover:text-gold-600"
+                      className={cn(buttonVariants({ size: "lg" }), "w-full")}
                     >
-                      {phone}
+                      <Phone aria-hidden="true" />
+                      Call {phone}
                     </a>
                   </p>
                 ))}
                 <p className="text-sm text-muted-foreground">
-                  Tap a number to call directly. Both numbers are answered
-                  round the clock, including nights and festival days.
+                  Open 24/7.
                 </p>
               </CardContent>
             </Card>
@@ -235,14 +223,11 @@ export default function Contact() {
               <CardContent>
                 <a
                   href={`mailto:${site.email}`}
-                  className="break-all text-base font-semibold text-navy-800 underline decoration-gold-500/60 underline-offset-4 hover:text-gold-600"
+                  className={cn(buttonVariants({ size: "lg", variant: "secondary" }), "h-auto w-full py-2 break-all whitespace-normal")}
                 >
+                  <Mail aria-hidden="true" />
                   {site.email}
                 </a>
-                <p className="mt-2 text-sm text-muted-foreground">
-                  For corporate bookings, monthly transport and GST billing
-                  enquiries.
-                </p>
               </CardContent>
             </Card>
 
@@ -265,7 +250,7 @@ export default function Contact() {
                   href={site.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-3 inline-block text-sm font-semibold text-gold-600 underline underline-offset-4 hover:text-navy-800"
+                  className={cn(buttonVariants({ variant: "gold" }), "mt-4")}
                 >
                   View on Google Maps
                 </a>
@@ -301,6 +286,7 @@ export default function Contact() {
                       id="contact-name"
                       placeholder="Full name"
                       autoComplete="name"
+                      aria-invalid={!!errors.name}
                       {...register("name")}
                     />
                     <FieldError message={errors.name?.message} />
@@ -315,9 +301,9 @@ export default function Contact() {
                     <Input
                       id="contact-phone"
                       type="tel"
-                      inputMode="numeric"
                       placeholder="10-digit mobile number"
                       autoComplete="tel"
+                      aria-invalid={!!errors.phone}
                       {...register("phone")}
                     />
                     <FieldError message={errors.phone?.message} />
@@ -338,7 +324,7 @@ export default function Contact() {
                           field.onChange(value as TripType)
                         }
                       >
-                        <SelectTrigger className="w-full">
+                        <SelectTrigger className="w-full" aria-label="Trip type">
                           <SelectValue placeholder="Choose a trip type" />
                         </SelectTrigger>
                         <SelectContent>
@@ -366,6 +352,7 @@ export default function Contact() {
                       id="contact-pickup"
                       placeholder="e.g. KPHB Colony, Hyderabad"
                       autoComplete="street-address"
+                      aria-invalid={!!errors.pickup}
                       {...register("pickup")}
                     />
                     <FieldError message={errors.pickup?.message} />
@@ -391,39 +378,19 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <span className="mb-1.5 block text-sm font-semibold text-navy-800">
-                    Travel date
-                  </span>
-                  <Controller
-                    name="date"
-                    control={control}
-                    render={({ field }) => (
-                      <Popover>
-                        <PopoverTrigger
-                          className={cn(
-                            "flex h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm font-normal ring-offset-background transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                            !field.value && "text-muted-foreground",
-                          )}
-                        >
-                          <CalendarDays
-                            className="mr-2 h-4 w-4 shrink-0"
-                            aria-hidden="true"
-                          />
-                          {field.value
-                            ? format(field.value, "PPP")
-                            : "Pick a date"}
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0" align="start">
-                          <Calendar
-                            mode="single"
-                            selected={field.value}
-                            onSelect={field.onChange}
-                            disabled={{ before: new Date() }}
-                          />
-                        </PopoverContent>
-                      </Popover>
-                    )}
-                  />
+                  <label
+              htmlFor="contact-date"
+              className="mb-1.5 block text-sm font-semibold text-navy-800"
+            >
+              Travel date
+            </label>
+                  <Input
+              id="contact-date"
+              type="date"
+              onFocus={setMinToday}
+              aria-invalid={!!errors.date}
+              {...register("date")}
+            />
                   <FieldError message={errors.date?.message} />
                 </div>
 
@@ -474,11 +441,10 @@ export default function Contact() {
                   className="h-11 w-full bg-gold-500 text-base font-semibold text-navy-900 hover:bg-gold-300"
                 >
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                  Send Enquiry on WhatsApp
+                  Send on WhatsApp
                 </Button>
-                <p className="text-center text-xs text-muted-foreground">
-                  Your details go only to us, on WhatsApp — we never share
-                  them with anyone else.
+                <p className="text-center text-sm text-muted-foreground">
+                  This opens WhatsApp with your details filled in.
                 </p>
               </form>
             </CardContent>
@@ -486,19 +452,20 @@ export default function Contact() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 md:pb-20 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 md:pb-28 lg:px-8">
         <h2 className="font-display text-2xl font-bold text-navy-800 md:text-3xl">
           Find us in KPHB Colony, Hyderabad
         </h2>
-        <span aria-hidden="true" className="mt-3 block h-1 w-16 rounded-full bg-gold-500" />
         <iframe
-          title="Map — KPHB Colony, Hyderabad"
+          title="Map, KPHB Colony, Hyderabad"
           src="https://www.google.com/maps?q=KPHB+Colony+Hyderabad&output=embed"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
           className="mt-6 h-[360px] w-full rounded-2xl border border-border md:h-[420px]"
         />
       </section>
+      <HowItWorks />
+      <FaqList title="Common questions" items={services.slice(0, 4).map((s) => s.faqs[0])} />
     </div>
   );
 }

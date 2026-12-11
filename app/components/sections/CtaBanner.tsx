@@ -1,33 +1,51 @@
-import { CTAButtons } from "../shared/CTAButtons";
+import { MessageCircle, Phone } from "lucide-react";
+import { site } from "../../data/site";
+import { cn } from "../../lib/utils";
+import { buildWhatsAppLink, telLink } from "../../lib/whatsapp";
+import { Reveal } from "../shared/Reveal";
+import { buttonVariants } from "../ui/button";
 
 export function CtaBanner() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 md:pb-20 lg:px-8">
-      <div className="relative overflow-hidden rounded-3xl border-2 border-gold-500 bg-navy-800 px-6 py-12 text-center md:py-16">
-        {/* TODO: replace with client photos */}
-        <img
-          src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1600&auto=format&fit=crop"
-          alt=""
-          aria-hidden="true"
-          width={1600}
-          height={900}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-20"
-        />
-        <div className="relative">
-          <h2 className="mx-auto max-w-2xl font-display text-3xl leading-tight font-bold text-balance text-white md:text-4xl">
-            Planning a trip? Talk to us now — we&apos;re awake when you are.
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl leading-relaxed text-white/75">
-            One call or WhatsApp message gets you the right vehicle, an
-            honest fare and a driver who shows up on time.
+    <section className="bg-navy-800 py-18 text-center text-white md:py-28">
+      <div className="wrap">
+        <Reveal>
+          <h2 className="text-30 font-bold text-white md:text-44">Book your next trip</h2>
+        </Reveal>
+        <Reveal delay={60} className="mt-10 flex flex-col items-center justify-center gap-3 lg:flex-row lg:gap-10">
+          {site.phones.map((phone) => (
+            <a
+              key={phone}
+              href={telLink(phone)}
+              className="inline-flex items-center gap-3 font-display text-28 font-bold whitespace-nowrap tabular-nums underline-offset-8 hover:underline md:text-40"
+            >
+              <Phone className="size-6 text-gold-300 md:size-8" aria-hidden="true" />
+              {phone}
+            </a>
+          ))}
+        </Reveal>
+        <Reveal delay={120} className="mt-8">
+          <a
+            href={buildWhatsAppLink("Hi, I want to book a trip. Please share the options and fare.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(buttonVariants({ variant: "gold", size: "lg" }), "h-13 px-8")}
+          >
+            <MessageCircle aria-hidden="true" />
+            WhatsApp us
+          </a>
+          <p className="mt-8 text-base text-white/75">
+            {site.address} · {site.hours} ·{" "}
+            <a
+              href={site.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap underline underline-offset-4 hover:text-gold-300"
+            >
+              Open in Google Maps
+            </a>
           </p>
-          <CTAButtons
-            whatsappMessage="Hello Ganadeep Sai Tours, I want to plan a trip. Please help me with options and fares."
-            size="lg"
-            className="mt-8 justify-center"
-          />
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -2,9 +2,9 @@ import type { MetaFunction } from "react-router";
 import { site } from "../data/site";
 
 const title =
-  "Privacy Policy | Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad";
+  "Privacy Policy | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
 const description =
-  "Privacy policy of Ganadeep Sai Tours & Travels, KPHB Colony, Hyderabad — what information we collect when you call, WhatsApp or enquire, and how we use and protect it.";
+  "Privacy policy of Ganadeep Sai Tours & Travels, KPHB Colony, Hyderabad, what information we collect when you call, WhatsApp or enquire, and how we use and protect it.";
 const canonical = `${site.siteUrl}/privacy-policy`;
 const ogImage = `${site.siteUrl}/og-image.png`;
 
@@ -25,10 +25,10 @@ export const meta: MetaFunction = () => [
 
 export default function PrivacyPolicy() {
   return (
-    <div className="pb-20 md:pb-0">
+    <div>
       <section className="bg-navy-800 py-14 md:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-[0.2em] text-gold-300 uppercase">
+          <p className="text-sm font-semibold tracking-[0.2em] text-gold-300 uppercase">
             Legal
           </p>
           <h1 className="mt-3 font-display text-4xl leading-tight font-bold text-balance text-white md:text-5xl">
@@ -97,7 +97,7 @@ export default function PrivacyPolicy() {
           <p className="mt-3 leading-relaxed text-muted-foreground">
             We keep booking details for as long as needed to complete your
             trip and to handle any follow-up questions, billing or disputes
-            about it — usually a few months after the trip. After that we
+            about it, usually a few months after the trip. After that we
             delete or anonymise the records.
           </p>
         </section>

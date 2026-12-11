@@ -14,6 +14,7 @@ export default {
     "/privacy-policy",
     "/terms",
     "/cancellation-policy",
+    "/photo-credits",
     ...services.map((service) => `/services/${service.slug}`),
     ...packages.map((pkg) => `/packages/${pkg.slug}`),
   ],

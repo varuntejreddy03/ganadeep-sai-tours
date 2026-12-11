@@ -1,45 +1,63 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import { Link } from "react-router";
 import type { Service } from "../../data/services";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "../ui/card";
+import { cn } from "../../lib/utils";
+import { buildWhatsAppLink } from "../../lib/whatsapp";
+import { buttonVariants } from "../ui/button";
+import { Card } from "../ui/card";
+import { Reveal } from "./Reveal";
 
 export function ServiceCard({ service }: { service: Service }) {
   const Icon = service.icon;
-
   return (
-    <Card className="group flex h-full flex-col rounded-2xl transition-shadow duration-300 hover:shadow-lg">
-      <CardHeader className="pb-2">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-gold-600 transition-colors duration-300 group-hover:bg-gold-500 group-hover:text-navy-900">
-          <Icon className="h-6 w-6" aria-hidden="true" />
-        </span>
-        <CardTitle className="pt-3 font-display text-xl leading-snug">
-          {service.title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="grow">
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {service.short}
-        </p>
-      </CardContent>
-      <CardFooter>
-        <Link
-          to={`/services/${service.slug}`}
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 transition-colors hover:text-gold-600"
-          aria-label={`Learn more about ${service.title}`}
-        >
-          Learn more
-          <ArrowRight
-            className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
-            aria-hidden="true"
-          />
-        </Link>
-      </CardFooter>
-    </Card>
+    <Reveal className="h-full">
+      <Card className="flex h-full flex-col overflow-hidden">
+        <img
+          src={service.image}
+          alt={service.imageAlt}
+          width={1200}
+          height={800}
+          loading="lazy"
+          className="h-52 w-full object-cover"
+        />
+        <div className="flex grow flex-col p-6">
+          <h3 className="flex items-start gap-3 text-xl font-bold">
+            <Icon className="mt-1 size-5 shrink-0 text-gold-700" aria-hidden="true" />
+            {service.title}
+          </h3>
+          <p className="mt-2 leading-relaxed text-muted-foreground">{service.short}</p>
+          <ul className="mt-4 mb-6 space-y-2 text-sm">
+            {service.included.slice(0, 3).map((item) => (
+              <li key={item} className="flex items-start gap-2">
+                <Check className="mt-0.5 size-4 shrink-0 text-gold-700" aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-auto flex flex-wrap gap-3">
+            <Link
+              to={`/services/${service.slug}`}
+              className={cn(buttonVariants(), "grow")}
+              aria-label={`View details of ${service.title}`}
+            >
+              View details
+              <ArrowRight aria-hidden="true" />
+            </Link>
+            <a
+              href={buildWhatsAppLink(
+                `Hello Ganadeep Sai Tours, I want to enquire about ${service.title}.`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cn(buttonVariants({ variant: "gold" }), "grow")}
+              aria-label={`Enquire about ${service.title} on WhatsApp`}
+            >
+              <MessageCircle aria-hidden="true" />
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </Card>
+    </Reveal>
   );
 }

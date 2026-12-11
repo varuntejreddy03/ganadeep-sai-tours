@@ -4,9 +4,9 @@ import { site } from "../data/site";
 import { callLink } from "../lib/whatsapp";
 
 const title =
-  "Page not found | Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad";
+  "Page not found | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
 const description =
-  "The page you are looking for does not exist. Go back home to find cabs, tempo travellers and tour packages from Ganadeep Sai Tours & Travels, Hyderabad — open 24/7.";
+  "The page you are looking for does not exist. Go back home to find cabs, tempo travellers and tour packages from Ganadeep Sai Tours & Travels, Hyderabad, open 24/7.";
 const canonical = site.siteUrl;
 const ogImage = `${site.siteUrl}/og-image.png`;
 
@@ -28,7 +28,7 @@ export const meta: MetaFunction = () => [
 export default function NotFound() {
   return (
     <div className="flex min-h-[70vh] flex-col items-center justify-center bg-navy-900 px-4 py-16 text-center sm:px-6">
-      <Link to="/" aria-label="Ganadeep Sai Tours & Travels — home">
+      <Link to="/" aria-label="Ganadeep Sai Tours & Travels, home">
         <img
           src="/brand/logo-full-white.svg"
           alt="Ganadeep Sai Tours & Travels"
@@ -52,7 +52,7 @@ export default function NotFound() {
       />
       <p className="mt-4 max-w-md leading-relaxed text-white/75">
         The page you are looking for does not exist or may have moved. Check
-        the address, or go back home — we will help you plan your trip from
+        the address, or go back home, we will help you plan your trip from
         there.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
