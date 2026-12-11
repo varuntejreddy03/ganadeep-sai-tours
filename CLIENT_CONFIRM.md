@@ -45,3 +45,12 @@ Nothing below is on the site as a proven fact. Placeholders need a yes, a correc
   wedding (a decorated car photographed outside India).
 - Tour photos: Yadagirigutta now shows the old gopuram; confirm it is acceptable or send a current photo. Ramoji is still soft.
 - Vehicle photos differ in framing and background; a colour filter cannot make them one shoot.
+
+## Client redesign brief (2026-12-12)
+- **Real vehicle photos**: not received. Home hero, fleet and gallery still use stand-in photos (the Urbania and Tempo Traveller cards show the same kind of van). Send photos of the Force Urbania, Tempo Traveller, Innova Crysta, Ertiga/SUV, Sedan and Mini Bus, plus gallery shots, and we swap them in `app/data/fleet.ts` and `ReviewsGalleryBook.tsx`.
+- **Customer reviews**: none given, so none shown. Add real ones (name and text) to `reviews` in `app/data/site.ts`. Do not add a star rating unless it matches their Google profile.
+- **Google reviews link**: currently a Google Maps search for the business (`reviewsUrl` in `app/data/site.ts`). Send the direct Google review link.
+- **Telugu text**: written by us for the client to check, in `app/data/telugu.ts`. Anything not listed there (tour details, inner page paragraphs) stays in English.
+- **Ertiga**: the brief lists it as its own vehicle; the site has it under SUV (6+1). Confirm.
+- **Tour list**: the brief shows Arunachalam, Sabarimala, Rameswaram, Kerala and Karnataka tours. The site has our own eight tours; confirm which to offer and send photos.
+- **Email** on the site is still the unconfirmed one (see above).

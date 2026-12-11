@@ -17,6 +17,7 @@ import { site } from "./data/site";
 import { callLink } from "./lib/whatsapp";
 import "./app.css";
 import { LazyMotion, MotionConfig } from "motion/react";
+import { LanguageProvider } from "./lib/i18n";
 import { HERO_PHOTO } from "./data/photos";
 import { sized } from "./lib/image";
 import fontUrl from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
@@ -98,6 +99,7 @@ export default function App() {
   return (
     <LazyMotion features={() => import("./lib/motion-features").then((m) => m.default)}>
     <MotionConfig reducedMotion="user">
+    <LanguageProvider>
     <div className="flex min-h-screen flex-col bg-cream">
       <a
         href="#main"
@@ -114,6 +116,7 @@ export default function App() {
       <MobileActionBar />
       <Toaster />
     </div>
+    </LanguageProvider>
     </MotionConfig>
     </LazyMotion>
   );

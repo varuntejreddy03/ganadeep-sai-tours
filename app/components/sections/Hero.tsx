@@ -1,76 +1,92 @@
-import { Car, Clock, MapPin, Phone, Plane } from "lucide-react";
-import { callLink } from "../../lib/whatsapp";
-import { facts, site } from "../../data/site";
+import { Armchair, MapPin, MessageCircle, ShieldCheck, Snowflake, UserCheck, Users, CalendarCheck } from "lucide-react";
+import { fleet } from "../../data/fleet";
 import { HERO_PHOTO } from "../../data/photos";
+import { serving } from "../../data/site";
 import { sized } from "../../lib/image";
+import { useT } from "../../lib/i18n";
+import { buildWhatsAppLink } from "../../lib/whatsapp";
 
-const icons = [Clock, Car, Plane, MapPin];
+const features = [
+  { label: "Comfortable Seating", Icon: Armchair },
+  { label: "AC Vehicles", Icon: Snowflake },
+  { label: "Experienced Drivers", Icon: UserCheck },
+  { label: "Safe & Reliable", Icon: ShieldCheck },
+  { label: "Family & Group Trips", Icon: Users },
+];
+
+// TODO: use the client's own Force Urbania photo when they send one
+const vehicle = fleet.find((v) => v.slug === "urbania")!;
 
 export function Hero() {
+  const t = useT();
   return (
-    <section data-hero className="relative -mt-20 flex min-h-svh flex-col overflow-hidden bg-navy-950 md:-mt-24">
+    <section data-hero className="relative overflow-hidden bg-navy-950 text-white">
       <img
         src={sized(HERO_PHOTO, 1280)}
         srcSet={`${sized(HERO_PHOTO, 960)} 960w, ${sized(HERO_PHOTO, 1280)} 1280w, ${sized(HERO_PHOTO, 1920)} 1920w`}
         sizes="100vw"
-        alt="Empty road with striped barriers at sunset"
+        alt=""
         width={1920}
         height={1440}
-        fetchPriority="high"
-        className="absolute inset-0 h-full w-full animate-settle object-cover max-md:animate-none max-md:object-right"
+        className="absolute inset-0 h-full w-full object-cover"
       />
-      {/* Scrim behind the text: across the screen on phones, the left side on desktop.
-          The thin top and bottom shades keep the menu and the facts readable. */}
-      {/* Shade only behind the words and the menu, so the photo stays bright. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-navy-950/35 md:bg-transparent" />
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-navy-950/75 via-navy-950/40 to-transparent max-md:hidden" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-navy-950/60 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-950/85 to-transparent" />
+      {/* Navy over the photo so the words read, fading into the next section. */}
+      <div aria-hidden="true" className="absolute inset-0 bg-navy-950/70 lg:bg-transparent" />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-navy-950 via-navy-950/75 to-navy-950/10 max-lg:hidden" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-navy-950 to-transparent" />
 
-      <div className="wrap relative flex grow flex-col justify-end pt-32 pb-12 md:pb-16">
-        <h1 className="text-56 text-white md:text-72 xl:text-96">
-          <span className="block overflow-hidden pb-1">
-            <span className="block animate-line">Cabs and tours from</span>
-          </span>
-          <span className="block overflow-hidden pb-1">
-            <span className="block animate-line-late">
-              Hyderabad, <em className="font-accent whitespace-nowrap text-gold-300">any hour</em>
-            </span>
-          </span>
-        </h1>
-        <p className="mt-5 max-w-xl animate-fade text-base text-white md:text-xl">
-          Local, outstation, airport and pilgrimage trips. Sedans to 20-seater mini buses. Open 24/7,
-          365 days.
-        </p>
-        <div className="mt-8 flex animate-fade flex-wrap gap-3">
-          <a
-            href="#book"
-            className="inline-flex h-13 items-center rounded-full bg-gold-500 px-8 text-base font-semibold text-navy-950 transition-colors duration-200 hover:bg-gold-300"
-          >
-            Get a fare
-          </a>
-          <a
-            href={callLink()}
-            className="inline-flex h-13 items-center gap-3 rounded-full border border-white/60 px-6 text-base font-semibold whitespace-nowrap text-white tabular-nums transition-colors duration-200 hover:bg-white/10"
-          >
-            <Phone className="size-5" aria-hidden="true" />
-            {site.primaryPhone}
-          </a>
+      <div className="wrap relative grid items-center gap-8 pt-10 pb-10 lg:grid-cols-2 lg:pt-14 lg:pb-16">
+        <div>
+          <h1 className="text-56 text-white md:text-72">
+            <span className="block">{t("Discover")}</span>
+            <span className="block text-gold-300">{t("South India")}</span>
+            <span className="block text-30 md:text-44">{t("with Comfort & Safety")}</span>
+          </h1>
+          <ul className="mt-8 grid grid-cols-3 gap-x-2 gap-y-5 sm:grid-cols-5">
+            {features.map(({ label, Icon }) => (
+              <li key={label} className="flex flex-col items-center gap-2 text-center text-sm leading-tight font-semibold">
+                <Icon className="size-8 text-gold-300" aria-hidden="true" />
+                {t(label)}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href="#book"
+              className="inline-flex h-13 items-center gap-2 rounded-full bg-gold-500 px-7 text-base font-semibold text-navy-950 transition-colors duration-200 hover:bg-gold-300"
+            >
+              <CalendarCheck className="size-5" aria-hidden="true" />
+              {t("Book Your Trip Now")}
+            </a>
+            <a
+              href={buildWhatsAppLink("Hi, I want to book a trip. Please share the options and fare.")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-13 items-center gap-2 rounded-full bg-green-700 px-7 text-base font-semibold text-white transition-colors duration-200 hover:bg-green-600"
+            >
+              <MessageCircle className="size-5" aria-hidden="true" />
+              {t("WhatsApp Booking")}
+            </a>
+          </div>
         </div>
+
+        <img
+          src={sized(vehicle.image, 960)}
+          srcSet={`${sized(vehicle.image, 500)} 500w, ${sized(vehicle.image, 960)} 960w, ${sized(vehicle.image, 1280)} 1280w`}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          alt={vehicle.imageAlt}
+          width={960}
+          height={720}
+          fetchPriority="high"
+          className="aspect-4/3 w-full rounded-2xl object-cover shadow-2xl ring-1 ring-gold-500/50"
+        />
       </div>
 
-      <div className="relative border-t border-white/25">
-        <ul aria-label="Good to know" className="wrap grid grid-cols-2 gap-3 py-4 lg:grid-cols-4">
-          {facts.map((fact, index) => {
-            const Icon = icons[index];
-            return (
-              <li key={fact} className="flex items-center gap-3 text-sm font-semibold text-white">
-                <Icon className="size-5 shrink-0 text-gold-300" aria-hidden="true" />
-                {fact}
-              </li>
-            );
-          })}
-        </ul>
+      <div className="relative border-y border-gold-500/40 bg-navy-900">
+        <p className="wrap flex items-center justify-center gap-3 py-4 text-center text-base font-semibold text-gold-300 md:text-xl">
+          <MapPin className="size-5 shrink-0 md:size-6" aria-hidden="true" />
+          {t(serving)}
+        </p>
       </div>
     </section>
   );
