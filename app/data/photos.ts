@@ -1,2 +1,2 @@
 export const HERO_PHOTO =
-  "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Long_Exposure_shot_of_Nehru_Outer_ring_road_towards_Gachibowli.jpg/1280px-Long_Exposure_shot_of_Nehru_Outer_ring_road_towards_Gachibowli.jpg";
+  "https://images.unsplash.com/photo-1582574533496-eebcb12d8500?auto=format&fit=crop&q=75&w=1200";

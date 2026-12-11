@@ -13,17 +13,19 @@ export function Hero() {
         src={sized(HERO_PHOTO, 1280)}
         srcSet={`${sized(HERO_PHOTO, 960)} 960w, ${sized(HERO_PHOTO, 1280)} 1280w, ${sized(HERO_PHOTO, 1920)} 1920w`}
         sizes="100vw"
-        alt="Light trails on the Hyderabad Outer Ring Road at night"
+        alt="Empty road with striped barriers at sunset"
         width={1920}
-        height={1280}
+        height={1440}
         fetchPriority="high"
-        className="absolute inset-0 h-full w-full animate-settle object-cover max-md:animate-none"
+        className="absolute inset-0 h-full w-full animate-settle object-cover max-md:animate-none max-md:object-right"
       />
       {/* Scrim behind the text: across the screen on phones, the left side on desktop.
           The thin top and bottom shades keep the menu and the facts readable. */}
-      <div aria-hidden="true" className="absolute inset-0 bg-navy-950/35" />
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-navy-950/70 to-transparent" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-navy-950/95 via-navy-950/55 to-transparent" />
+      {/* Shade only behind the words and the menu, so the photo stays bright. */}
+      <div aria-hidden="true" className="absolute inset-0 bg-navy-950/35 md:bg-transparent" />
+      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-navy-950/75 via-navy-950/40 to-transparent max-md:hidden" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-navy-950/60 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-navy-950/85 to-transparent" />
 
       <div className="wrap relative flex grow flex-col justify-end pt-32 pb-12 md:pb-16">
         <h1 className="text-56 text-white md:text-72 xl:text-96">
