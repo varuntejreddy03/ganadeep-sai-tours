@@ -1,24 +1,21 @@
-import {
-  Car,
-  Clock,
-  Route,
-  ShieldCheck,
-  Timer,
-  Wallet,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import type { MetaFunction } from "react-router";
 import { CtaBanner } from "../components/sections/CtaBanner";
+import { site } from "../data/site";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router";
+import { HowItWorks } from "../components/sections/HowItWorks";
+import { PageHero } from "../components/shared/PageHero";
+import { Reveal } from "../components/shared/Reveal";
 import { SectionHeading } from "../components/shared/SectionHeading";
-import { site, stats, whyChooseUs } from "../data/site";
-
-/** Icons assigned by position to match PROMPT §5.7, as in WhyChooseUs. */
-const icons: LucideIcon[] = [Clock, ShieldCheck, Car, Wallet, Timer, Route];
+import { ServiceCard } from "../components/shared/ServiceCard";
+import { buttonVariants } from "../components/ui/button";
+import { fleet } from "../data/fleet";
+import { services } from "../data/services";
 
 const title =
-  "About Us | Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad";
+  "About Us | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
 const description =
-  "Ganadeep Sai Tours & Travels is a 24/7 cab rental and tour operator from KPHB Colony, Hyderabad — trusted local drivers, clean AC vehicles and honest fares for city rides, outstation trips and pilgrimages.";
+  "Ganadeep Sai Tours & Travels, KPHB Colony, Hyderabad. Cabs, tempo travellers and tour packages. Open 24/7.";
 const canonical = `${site.siteUrl}/about`;
 const ogImage = `${site.siteUrl}/og-image.png`;
 
@@ -61,111 +58,79 @@ const jsonLd = {
 
 export default function About() {
   return (
-    <div className="pb-20 md:pb-0">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="bg-navy-800 py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-[0.2em] text-gold-300 uppercase">
-            About us
-          </p>
-          <h1 className="mt-3 max-w-2xl font-display text-4xl leading-tight font-bold text-balance text-white md:text-5xl">
-            Your Journey, Our Responsibility
-          </h1>
-          <p className="mt-4 max-w-2xl leading-relaxed text-white/75">
-            A local tours and travels business from KPHB Colony, Hyderabad —
-            built on one simple promise: a clean vehicle, a driver you can
-            trust, and a fare that is agreed before the trip begins.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title={`About ${site.shortName}`}
+        text="Cabs, tempo travellers and tour packages from KPHB Colony, Hyderabad."
+        image="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Charminar-Hyderabad-Monument.jpg/1280px-Charminar-Hyderabad-Monument.jpg"
+        message="Hello Ganadeep Sai Tours, I want to plan a trip."
+      />
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <SectionHeading
-              align="left"
-              eyebrow="Our story"
-              title="A Hyderabad team that treats your trip like its own"
-              description="We started with a simple observation: families in Hyderabad needed a cab service they could call at any hour and trust completely — for an early-morning flight, a temple trip with elderly parents, or a wedding where nobody should be left waiting."
-            />
-            <p className="leading-relaxed text-muted-foreground">
-              Today we run local cabs, outstation trips, airport transfers,
-              tempo travellers and tour packages across Telangana and Andhra
-              Pradesh — and we still work the same way. One call or WhatsApp
-              message, a clear quote, a driver who arrives on time, and a
-              vehicle that is clean and ready. There is no app to install, no
-              surge pricing and no fine print: what we quote is what you pay.
-            </p>
-            <p className="mt-4 leading-relaxed text-muted-foreground">
-              Our drivers know Hyderabad and the outstation routes well, and
-              they understand what each trip needs — patience on a pilgrimage,
-              punctuality on an airport run, and care on a family outing with
-              children and elders. That is why most of our travellers come
-              back, and why they send their friends and family to us.
-            </p>
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-2 lg:items-center lg:px-8">
+        <div>
+          <SectionHeading align="left" title="Who we are" />
+          <p className="text-lg leading-relaxed">
+            {site.name} is a tours and cab rental business in {site.address}. We
+            arrange local cabs, outstation trips, airport transfers, tempo
+            travellers and tour packages. {site.hours}.
+          </p>
+          <dl className="mt-6 divide-y divide-border border-y border-border">
+            {[
+              ["Based in", site.address],
+              ["Hours", site.hours],
+              ["Vehicles", fleet.map((vehicle) => vehicle.name).join(", ")],
+              ["Services", services.map((service) => service.title).join(", ")],
+              ["Phone", site.phones.join(" and ")],
+            ].map(([label, value]) => (
+              <div key={label} className="grid gap-1 py-3 sm:grid-cols-[7rem_1fr] sm:gap-4">
+                <dt className="font-semibold text-navy-800">{label}</dt>
+                <dd className="text-muted-foreground">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/fleet" className={buttonVariants({ size: "lg" })}>
+              See vehicles
+              <ArrowRight aria-hidden="true" />
+            </Link>
+            <Link to="/packages" className={buttonVariants({ size: "lg", variant: "secondary" })}>
+              See tour packages
+              <ArrowRight aria-hidden="true" />
+            </Link>
           </div>
-          {/* TODO: replace with client photos */}
-          <img
-            src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1200&auto=format&fit=crop"
-            alt="Car driving on an open road on a long journey"
-            width={1200}
-            height={800}
-            loading="lazy"
-            className="h-auto w-full rounded-3xl object-cover shadow-lg"
-          />
         </div>
-      </section>
-
-      <section className="bg-navy-800 py-14 md:py-16">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-8 px-4 text-center sm:px-6 lg:grid-cols-4 lg:px-8">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <p className="font-display text-4xl font-bold text-gold-300 md:text-5xl">
-                {stat.value.toLocaleString("en-IN")}
-                {stat.suffix}
-              </p>
-              <p className="mt-2 text-sm font-medium text-white/75">
-                {stat.label}
-              </p>
-            </div>
+        <div className="grid grid-cols-2 gap-4">
+          {fleet.slice(0, 4).map((vehicle, index) => (
+            <Reveal key={vehicle.slug} delay={index * 100}>
+              <img
+                src={vehicle.image}
+                alt={vehicle.imageAlt}
+                width={600}
+                height={600}
+                loading="lazy"
+                className="aspect-square w-full rounded-3xl object-cover"
+              />
+            </Reveal>
           ))}
         </div>
-        <p className="mx-auto mt-6 max-w-7xl px-4 text-center text-xs text-white/50 sm:px-6 lg:px-8">
-          Figures shared by the business — please confirm the latest numbers
-          with us when you call.
-        </p>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-        <SectionHeading
-          eyebrow="Why choose us"
-          title="Six reasons travellers book with us again"
-        />
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {whyChooseUs.map((item, index) => {
-            const Icon = icons[index % icons.length];
-            return (
-              <article
-                key={item.title}
-                className="rounded-2xl border border-border bg-white p-6"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gold-100 text-gold-600">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <h3 className="mt-4 font-display text-xl font-bold text-navy-800">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  {item.text}
-                </p>
-              </article>
-            );
-          })}
+      <section className="bg-white py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <SectionHeading title="What we arrange" />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {services.map((service) => (
+              <ServiceCard key={service.slug} service={service} />
+            ))}
+          </div>
         </div>
       </section>
+
+      <HowItWorks />
 
       <CtaBanner />
     </div>

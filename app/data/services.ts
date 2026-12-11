@@ -5,6 +5,8 @@ export type Service = {
   slug: string;
   title: string;
   short: string;
+  /** One line under the name on the home page. */
+  line: string;
   description: string;
   icon: LucideIcon;
   image: string;
@@ -18,18 +20,19 @@ export type Service = {
 export const services: Service[] = [
   {
     slug: "local-cab",
-    title: "Local Cab Rentals (8 hrs/80 km)",
+    line: "8 hrs / 80 km within Hyderabad",
+    title: "Local cab rentals",
     short: "Hourly cab hire within Hyderabad for city errands, visits and day trips.",
     description:
-      "Hire a clean, air-conditioned cab with a local driver for your work inside Hyderabad — shopping, hospital visits, family functions or a full day of sightseeing. Local hire is sold as simple fixed bundles such as 4 hrs/40 km, 8 hrs/80 km and 12 hrs/120 km, so you always know what the trip costs before you start. Extra hours and kilometres, if any, are charged as quoted in advance.",
+      "Hire an air-conditioned cab with a driver for your work inside Hyderabad, shopping, hospital visits, family functions or a full day of sightseeing. Local hire is sold as simple fixed bundles such as 8 hrs/80 km. Extra hours and kilometres, if any, are charged as quoted in advance.",
     icon: Car,
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1489824904134-891ab64532f1?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Cab driving through a city street in Hyderabad",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/AC_Taxi_%2825_February_2024%29.jpg/1280px-AC_Taxi_%2825_February_2024%29.jpg",
+    imageAlt: "White taxi on a city road",
     included: [
-      "Fixed hourly bundles — 4 hrs/40 km, 8 hrs/80 km, 12 hrs/120 km",
-      "Clean AC car with an experienced local driver",
+      "8 hrs/80 km local package",
+      "AC car with driver",
       "Pickup and drop anywhere within Hyderabad",
       "Multiple stops within the booked hours",
       "Fare confirmed on WhatsApp before the trip",
@@ -42,7 +45,7 @@ export const services: Service[] = [
       },
       {
         q: "Can I make multiple stops during a local booking?",
-        a: "Yes. Within your booked hours you can stop at as many places as you like — the driver waits while you finish your work at each stop.",
+        a: "Yes. Within your booked hours you can stop at as many places as you like, the driver waits while you finish your work at each stop.",
       },
       {
         q: "How do I extend my local booking?",
@@ -53,15 +56,16 @@ export const services: Service[] = [
   },
   {
     slug: "outstation-trips",
-    title: "Outstation Trips",
+    line: "One way and round trips, charged per km",
+    title: "Outstation trips",
     short: "One-way and round-trip cabs from Hyderabad to anywhere in Telangana and Andhra Pradesh.",
     description:
       "Travel out of Hyderabad in comfort, whether it is a weekend break, a family function in your hometown, or a business visit to another city. We run one-way drops and round trips with a per-km fare and a minimum distance per day, and the driver stays with you for the whole trip. Share your destination and dates and we send a written quote with everything included.",
     icon: Route,
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Vehicle on an open highway at golden hour",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Long_Exposure_shot_of_Nehru_Outer_ring_road_towards_RGIA.jpg/1280px-Long_Exposure_shot_of_Nehru_Outer_ring_road_towards_RGIA.jpg",
+    imageAlt: "Highway at night with light trails",
     included: [
       "One-way drops and round trips from Hyderabad",
       "Per-km fare with minimum distance per day, quoted upfront",
@@ -73,7 +77,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Is the fare per km or a fixed package?",
-        a: "Outstation trips are charged per km with a minimum distance per day. One-way drops are quoted separately. We send the full quote — per-km rate, minimum kilometres and driver allowance — before you confirm.",
+        a: "Outstation trips are charged per km with a minimum distance per day. One-way drops are quoted separately. We send the full quote, per-km rate, minimum kilometres and driver allowance, before you confirm.",
       },
       {
         q: "Does the driver stay with us for a multi-day trip?",
@@ -88,31 +92,32 @@ export const services: Service[] = [
   },
   {
     slug: "airport-transfer",
-    title: "Airport Pickup & Drop (RGIA Shamshabad)",
-    short: "On-time airport transfers to and from Rajiv Gandhi International Airport, day or night.",
+    line: "To and from RGIA Shamshabad, day or night",
+    title: "Airport pickup and drop",
+    short: "Airport transfers to and from Rajiv Gandhi International Airport, day or night.",
     description:
-      "Never worry about reaching the airport on time. We run pickups and drops to Rajiv Gandhi International Airport (RGIA), Shamshabad, at any hour — early-morning flights, late-night arrivals and everything in between. Your driver reaches your door on time, helps with luggage, and tracks your flight timing when you share it, so a delayed landing does not become a problem.",
+      "We run pickups and drops to Rajiv Gandhi International Airport (RGIA), Shamshabad, at any hour, early-morning flights, late-night arrivals and everything in between. Share your flight number when you book.",
     icon: Plane,
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Car on an open road on the way to the airport",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Dum_Dum_Airport%2C_Domestic_terminal.jpg/1280px-Dum_Dum_Airport%2C_Domestic_terminal.jpg",
+    imageAlt: "Cars waiting outside an airport terminal",
     included: [
       "24/7 airport pickup and drop, including night hours",
-      "Driver arrives early and waits for delayed flights",
-      "Help with luggage at pickup and drop",
-      "Fixed airport fare quoted before the trip",
+      "Pickup at your door",
+      
+      "Airport fare quoted before the trip",
       "Sedan, SUV and Innova options for families with luggage",
     ],
     bestFor: "Early-morning departures, late-night arrivals, and families travelling with lots of luggage.",
     faqs: [
       {
         q: "Do you operate airport transfers at night?",
-        a: "Yes, we are open 24/7. Night airport trips are common for us — just book in advance so we can assign a driver for your exact pickup time.",
+        a: "Yes, we are open 24/7. Night airport trips are common for us, just book in advance so we can assign a driver for your exact pickup time.",
       },
       {
         q: "What if my flight is delayed?",
-        a: "Share your flight number when you book. The driver waits for delayed arrivals, and we adjust the pickup time so you are not left waiting at the airport.",
+        a: "Share your flight number when you book. Ask us how waiting time is handled for delayed arrivals.",
       },
       {
         q: "Which vehicle should I choose for airport travel?",
@@ -123,20 +128,21 @@ export const services: Service[] = [
   },
   {
     slug: "tempo-traveller",
-    title: "Tempo Traveller Hire",
+    line: "12 and 17 seaters for group trips",
+    title: "Tempo traveller hire",
     short: "12 and 17-seater tempo travellers for group trips, outings and events.",
     description:
-      "Travelling as a group is far better when everyone rides together. Our tempo travellers seat 12 or 17 passengers with space for luggage, push-back seats and air conditioning, making them ideal for family outings, pilgrimages, school and college trips, and corporate day trips. The driver is experienced on outstation routes, and the fare is quoted per km or per day before you confirm.",
+      "Travelling as a group is far better when everyone rides together. Our tempo travellers seat 12 or 17 passengers with space for luggage, push-back seats and air conditioning, making them ideal for family outings, pilgrimages, school and college trips, and corporate day trips. The fare is quoted per km or per day before you confirm.",
     icon: Bus,
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Tempo traveller bus parked and ready for a group trip",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Force_Motors_-_Traveller_26_-_Agra_2014-05-14_4222.JPG/1280px-Force_Motors_-_Traveller_26_-_Agra_2014-05-14_4222.JPG",
+    imageAlt: "White Force Traveller on a street",
     included: [
       "12-seater and 17-seater tempo travellers",
       "Push-back seats and air conditioning",
       "Luggage space for group travel",
-      "Experienced driver for outstation routes",
+      "Driver included",
       "Per-km or per-day fare, quoted upfront",
       "Suitable for local and outstation group trips",
     ],
@@ -144,11 +150,11 @@ export const services: Service[] = [
     faqs: [
       {
         q: "How many people can a tempo traveller carry?",
-        a: "We have 12-seater and 17-seater tempo travellers. Tell us your group size and luggage and we will suggest the right one — for larger groups, ask about our mini bus.",
+        a: "We have 12-seater and 17-seater tempo travellers. Tell us your group size and luggage and we will suggest the right one, for larger groups, ask about our mini bus.",
       },
       {
         q: "Is a tempo traveller good for a long outstation trip?",
-        a: "Yes. The seats, legroom and air conditioning are built for long distances, and the driver is experienced on outstation routes such as Tirupati, Srisailam and Araku.",
+        a: "Yes. The seats, legroom and air conditioning are built for long distances, so it suits routes such as Tirupati, Srisailam and Araku.",
       },
       {
         q: "How is the fare calculated for a tempo traveller?",
@@ -159,15 +165,16 @@ export const services: Service[] = [
   },
   {
     slug: "tour-packages",
-    title: "Tour Packages",
-    short: "Ready-made and custom tour packages from Hyderabad — one day to multi-day trips.",
+    line: "One day to multi day trips from Hyderabad",
+    title: "Tour packages",
+    short: "Ready-made and custom tour packages from Hyderabad, one day to multi-day trips.",
     description:
-      "Choose from our popular packages — Hyderabad city sightseeing, Ramoji Film City, Tirupati, Srisailam, Yadagirigutta, Vijayawada, Araku Valley and Goa — or tell us where you want to go and we build a custom package around your dates, budget and pace. Every package includes the vehicle with driver, a planned itinerary, and clear inclusions, so you can relax and enjoy the trip instead of planning it.",
+      "Choose from our popular packages, Hyderabad city sightseeing, Ramoji Film City, Tirupati, Srisailam, Yadagirigutta, Vijayawada, Araku Valley and Goa, or tell us where you want to go and we build a custom package around your dates, budget and pace. Every package includes the vehicle with driver, a planned itinerary, and clear inclusions, so you can relax and enjoy the trip instead of planning it.",
     icon: Map,
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Travellers exploring a historic destination in India",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Golconda_Fort_and_Hyderabad_city.jpg/1280px-Golconda_Fort_and_Hyderabad_city.jpg",
+    imageAlt: "Golconda Fort with Hyderabad behind it",
     included: [
       "Vehicle with driver for the full trip",
       "Planned day-wise itinerary",
@@ -179,11 +186,11 @@ export const services: Service[] = [
     faqs: [
       {
         q: "Can I customise a tour package?",
-        a: "Yes. Tell us your destination, dates, group size and budget and we plan the itinerary around you — extra days, extra places or a slower pace are all possible.",
+        a: "Yes. Tell us your destination, dates, group size and budget and we plan the itinerary around you, extra days, extra places or a slower pace are all possible.",
       },
       {
         q: "Does the package price include hotels and food?",
-        a: "Our packages cover the vehicle with driver and the planned itinerary. Hotels and food are usually arranged by you, unless the package says otherwise — we explain the inclusions clearly before you book.",
+        a: "Our packages cover the vehicle with driver and the planned itinerary. Hotels and food are usually arranged by you, unless the package says otherwise, we explain the inclusions clearly before you book.",
       },
       {
         q: "How far in advance should I book a tour package?",
@@ -194,15 +201,16 @@ export const services: Service[] = [
   },
   {
     slug: "pilgrimage-tours",
-    title: "Pilgrimage Tours",
-    short: "Comfortable, unhurried temple trips — Tirupati, Srisailam, Yadagirigutta and more.",
+    line: "Tirupati, Srisailam, Yadagirigutta and more",
+    title: "Pilgrimage tours",
+    short: "Comfortable, unhurried temple trips, Tirupati, Srisailam, Yadagirigutta and more.",
     description:
-      "Pilgrimage trips need patience, planning and a driver who understands temple timings. We run regular trips to Tirupati, Srisailam, Yadagirigutta, Vijayawada Kanaka Durga and other temples, with the route and darshan timings planned around your group — including elderly travellers and children. The vehicle stays with you for the whole trip, so there is no rushing between darshans.",
+      "Pilgrimage trips need patience, planning and a driver who understands temple timings. We run regular trips to Tirupati, Srisailam, Yadagirigutta, Vijayawada Kanaka Durga and other temples, with the route and darshan timings planned around your group, including elderly travellers and children. The vehicle stays with you for the whole trip, so there is no rushing between darshans.",
     icon: Landmark,
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Temple architecture in India at sunrise",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Tirumala_-_Tirupathi_bus_%28Saptagiri_express%29_Enroute_to_Tirupathi_on_Tirumala_ghat_road_%28May_2019%29.jpg/1280px-Tirumala_-_Tirupathi_bus_%28Saptagiri_express%29_Enroute_to_Tirupathi_on_Tirumala_ghat_road_%28May_2019%29.jpg",
+    imageAlt: "Bus on the road to Tirumala",
     included: [
       "Trips to Tirupati, Srisailam, Yadagirigutta and more",
       "Itinerary planned around darshan timings",
@@ -229,32 +237,28 @@ export const services: Service[] = [
   },
   {
     slug: "corporate-transport",
-    title: "Corporate & Employee Transport",
+    line: "Staff transport, airport runs and client pickups",
+    title: "Corporate and employee transport",
     short: "Reliable employee transport, airport runs and client pickups for Hyderabad businesses.",
     description:
-      "Businesses in and around KPHB and Hyderabad trust us for employee pickups and drops, airport transfers for visiting clients, and transport for team outings and events. We offer regular monthly arrangements as well as one-off bookings, with clean vehicles, punctual drivers and a single point of contact on WhatsApp. Ask about GST billing for your company bookings.",
+      "We provide employee pickups and drops, airport transfers for visiting clients, and transport for team outings and events. We offer regular monthly arrangements as well as one-off bookings, with a single point of contact on WhatsApp.",
     icon: Briefcase,
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Car ready for a corporate pickup in the city",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Toyota_Etios%2C_by_UNICAB.jpg/1280px-Toyota_Etios%2C_by_UNICAB.jpg",
+    imageAlt: "White sedan used for staff transport",
     included: [
       "Employee pickup and drop, daily or on demand",
       "Airport transfers for clients and staff",
       "Monthly transport arrangements available",
-      "Clean vehicles and punctual, professional drivers",
+      "AC vehicles with drivers",
       "Single WhatsApp contact for all bookings",
-      "GST billing available on request",
     ],
     bestFor: "Offices, startups and businesses needing dependable daily or occasional employee and client transport.",
     faqs: [
       {
         q: "Can we arrange a monthly employee transport contract?",
         a: "Yes. Share your routes, timings and headcount on WhatsApp or call us, and we will work out a monthly arrangement with fixed vehicles and drivers.",
-      },
-      {
-        q: "Do you provide GST invoices?",
-        a: "Yes, GST billing is available for corporate bookings on request. Please mention it when you book so we can arrange the invoice correctly.",
       },
       {
         q: "Can you handle transport for a team outing or event?",
@@ -265,21 +269,22 @@ export const services: Service[] = [
   },
   {
     slug: "wedding-cars",
-    title: "Wedding & Event Cars",
+    line: "Decorated cars for weddings and receptions",
+    title: "Wedding and event cars",
     short: "Decorated cars for weddings, receptions and special events across Hyderabad.",
     description:
-      "Make the big day smooth and special. We provide well-maintained, decorated cars for the bride and groom, family pickups and guest transport for weddings, receptions, engagements and other events across Hyderabad. Book a single car or a full fleet for the day, and we coordinate timings and routes with your event schedule so nobody is left waiting.",
+      "Make the big day smooth and special. We provide decorated cars for the bride and groom, family pickups and guest transport for weddings, receptions, engagements and other events across Hyderabad. Book a single car or a full fleet for the day, and we coordinate timings and routes with your event schedule so nobody is left waiting.",
     icon: Heart,
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "A polished car ready for a wedding event",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Wedding_car%2C_Kish_%28P1090371%29.jpg/1280px-Wedding_car%2C_Kish_%28P1090371%29.jpg",
+    imageAlt: "White car decorated with red flowers for a wedding",
     included: [
       "Decorated cars for the bride and groom",
       "Family and guest pickup and drop",
       "Single car or full fleet for the day",
       "Coordination with your event schedule",
-      "Clean, polished vehicles with experienced drivers",
+      "Vehicles with drivers",
     ],
     bestFor: "Weddings, receptions, engagements and family events in Hyderabad.",
     faqs: [

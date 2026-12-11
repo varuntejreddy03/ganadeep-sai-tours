@@ -1,64 +1,68 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { format } from "date-fns";
-import { CalendarDays, MessageCircle } from "lucide-react";
+import { CalendarDays, Clock, MapPin, MessageCircle, Minus, Plus } from "lucide-react";
+import * as m from "motion/react-m";
 import { Controller, useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import { fleet } from "../../data/fleet";
+import { packages } from "../../data/packages";
+import { setMinToday, travelDate } from "../../lib/date";
 import { cn } from "../../lib/utils";
 import { buildWhatsAppLink } from "../../lib/whatsapp";
 import { Button } from "../ui/button";
-import { Calendar } from "../ui/calendar";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Input } from "../ui/input";
-import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "../ui/select";
-import { Tabs, TabsList, TabsTrigger } from "../ui/tabs";
 
 const tripTypes = [
   { value: "local", label: "Local" },
   { value: "outstation", label: "Outstation" },
   { value: "airport", label: "Airport" },
-  { value: "tour", label: "Tour Package" },
+  { value: "tour", label: "Tour" },
 ] as const;
-
-type TripType = (typeof tripTypes)[number]["value"];
 
 const enquirySchema = z.object({
   tripType: z.enum(["local", "outstation", "airport", "tour"]),
-  pickup: z.string().trim().min(1, "Please enter a pickup location"),
-  drop: z.string().trim().optional(),
-  date: z.date({ error: "Please choose a travel date" }),
-  time: z.string().min(1, "Please choose a time"),
-  vehicle: z.string().min(1, "Please choose a vehicle"),
-  name: z.string().trim().min(2, "Please enter your name"),
-  phone: z
-    .string()
-    .trim()
-    .regex(
-      /^(?:\+91[\s-]?|0)?[6-9]\d{9}$/,
-      "Enter a valid 10-digit Indian mobile number",
-    ),
+  pickup: z.string().trim().min(1, "Enter a pickup location"),
+  drop: z.string().trim().min(1, "Tell us where you are going"),
+  date: travelDate,
+  time: z.string().min(1, "Choose a pickup time"),
+  passengers: z.number().int().min(1).max(20),
 });
 
 type EnquiryValues = z.infer<typeof enquirySchema>;
 
-const tripTypeLabels: Record<TripType, string> = {
-  local: "Local",
-  outstation: "Outstation",
-  airport: "Airport",
-  tour: "Tour Package",
-};
+const field =
+  "h-12 w-full rounded-btn border border-input bg-white px-3 text-base text-ink placeholder:text-muted-foreground focus-visible:border-gold-500 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none aria-invalid:border-destructive";
+
+const showDate = (value: string) =>
+  new Date(`${value}T00:00`).toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+const showTime = (value: string) =>
+  new Date(`2000-01-01T${value}`)
+    .toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+
+const tripNames = { local: "a Local", outstation: "an Outstation", airport: "an Airport" };
+
+function enquiryMessage(values: EnquiryValues) {
+  const trip =
+    values.tripType === "tour"
+      ? `the ${values.drop} tour from ${values.pickup}`
+      : `${tripNames[values.tripType]} trip from ${values.pickup} to ${values.drop}`;
+  const people = values.passengers === 1 ? "1 person" : `${values.passengers} people`;
+  return `Hi, I need ${trip} on ${showDate(values.date)} at ${showTime(values.time)} for ${people}. Please share the fare.`;
+}
+
+function Label({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
+  return (
+    <label htmlFor={htmlFor} className="mb-1 block text-sm font-medium text-navy-800">
+      {children}
+    </label>
+  );
+}
 
 function FieldError({ message }: { message?: string }) {
   if (!message) return null;
-  return <p className="mt-1 text-xs font-medium text-destructive">{message}</p>;
+  return (
+    <p role="alert" className="mt-1 text-sm text-destructive">
+      {message}
+    </p>
+  );
 }
 
 export function QuickEnquiry() {
@@ -67,244 +71,181 @@ export function QuickEnquiry() {
     register,
     handleSubmit,
     watch,
+    resetField,
     formState: { errors },
   } = useForm<EnquiryValues>({
     resolver: zodResolver(enquirySchema),
-    defaultValues: {
-      tripType: "local",
-      pickup: "",
-      drop: "",
-      date: undefined,
-      time: "",
-      vehicle: "Any vehicle",
-      name: "",
-      phone: "",
-    },
+    defaultValues: { tripType: "local", pickup: "", drop: "", date: "", time: "", passengers: 1 },
   });
 
-  const tripType = watch("tripType");
-  const dropLabel = tripType === "tour" ? "Destination / package" : "Drop location";
-  const dropPlaceholder =
-    tripType === "tour"
-      ? "e.g. Tirupati Darshan"
-      : tripType === "airport"
-        ? "e.g. RGIA Airport, Shamshabad"
-        : "Where are you going?";
+  const { tripType, date, time } = watch();
 
   const onSubmit = (values: EnquiryValues) => {
-    const lines = [
-      "Hello Ganadeep Sai Tours, I would like to enquire about a cab.",
-      "",
-      `Trip type: ${tripTypeLabels[values.tripType]}`,
-      `Pickup: ${values.pickup}`,
-    ];
-    if (values.drop) lines.push(`Drop: ${values.drop}`);
-    lines.push(
-      `Date: ${format(values.date, "PPP")}`,
-      `Time: ${values.time}`,
-      `Vehicle: ${values.vehicle}`,
-      `Name: ${values.name}`,
-      `Phone: ${values.phone}`,
-    );
-    window.open(buildWhatsAppLink(lines.join("\n")), "_blank", "noopener,noreferrer");
-    toast.success("Opening WhatsApp…");
+    window.open(buildWhatsAppLink(enquiryMessage(values)), "_blank", "noopener,noreferrer");
+    toast.success("Opening WhatsApp");
   };
 
-  return (
-    <Card className="w-full rounded-2xl shadow-xl">
-      <CardHeader className="pb-2">
-        <CardTitle className="font-display text-2xl">Book your cab</CardTitle>
-        <p className="text-sm text-muted-foreground">
-          Tell us your trip — we reply on WhatsApp with the fare in minutes.
-        </p>
-      </CardHeader>
-      <CardContent>
-        <form
-          onSubmit={handleSubmit(onSubmit)}
-          className="space-y-4"
-          noValidate
-        >
-          <Controller
-            name="tripType"
-            control={control}
-            render={({ field }) => (
-              <Tabs
-                value={field.value}
-                onValueChange={(value: string) =>
-                  field.onChange(value as TripType)
-                }
-                className="w-full"
-              >
-                <TabsList className="grid h-auto w-full grid-cols-4 gap-1 p-1">
-                  {tripTypes.map((type) => (
-                    <TabsTrigger
-                      key={type.value}
-                      value={type.value}
-                      className="px-1 py-2 text-xs font-semibold sm:text-sm"
-                    >
-                      {type.label}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-              </Tabs>
-            )}
-          />
+  /** A native date or time input, drawn to match the other fields. */
+  const picker = (name: "date" | "time", value: string, empty: string, Icon: typeof Clock) => (
+    <div className="relative">
+      <span
+        aria-hidden="true"
+        className={cn(
+          field,
+          "pointer-events-none flex items-center gap-2",
+          !value && "text-muted-foreground",
+          errors[name] && "border-destructive",
+        )}
+      >
+        <Icon className="size-4 shrink-0 text-navy-800" />
+        {value ? (name === "date" ? showDate(value) : showTime(value)) : empty}
+      </span>
+      <input
+        id={`enquiry-${name}`}
+        type={name}
+        aria-invalid={!!errors[name]}
+        onFocus={name === "date" ? setMinToday : undefined}
+        onClick={(event) => event.currentTarget.showPicker?.()}
+        className="absolute inset-0 w-full cursor-pointer rounded-btn opacity-0 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-gold-500 focus-visible:outline-none"
+        {...register(name)}
+      />
+    </div>
+  );
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="enquiry-pickup"
-                className="mb-1.5 block text-sm font-semibold text-navy-800"
-              >
-                Pickup location
+  return (
+    <div className="rounded-2xl bg-white p-6 shadow-card">
+      <form onSubmit={handleSubmit(onSubmit)} aria-label="Get a fare on WhatsApp" noValidate>
+        <fieldset className="mb-4">
+          <legend className="sr-only">Trip type</legend>
+          <div className="grid grid-cols-4 rounded-btn bg-muted p-1">
+            {tripTypes.map((type) => (
+              <label key={type.value} className="relative cursor-pointer text-center">
+                <input
+                  type="radio"
+                  value={type.value}
+                  className="peer sr-only"
+                  {...register("tripType", { onChange: () => resetField("drop") })}
+                />
+                {tripType === type.value ? (
+                  <m.span
+                    layoutId="trip-indicator"
+                    transition={{ type: "spring", stiffness: 400, damping: 40 }}
+                    className="absolute inset-0 rounded-lg bg-white shadow-sm"
+                  />
+                ) : null}
+                <span
+                  className={cn(
+                    "relative block rounded-lg py-2 text-sm font-medium peer-focus-visible:ring-2 peer-focus-visible:ring-gold-500",
+                    tripType === type.value ? "text-navy-800" : "text-muted-foreground",
+                  )}
+                >
+                  {type.label}
+                </span>
               </label>
-              <Input
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div className="col-span-2">
+            <Label htmlFor="enquiry-pickup">Pickup</Label>
+            <div className="relative">
+              <MapPin aria-hidden="true" className="pointer-events-none absolute top-4 left-3 size-4 text-navy-800" />
+              <input
                 id="enquiry-pickup"
-                placeholder="e.g. KPHB Colony, Hyderabad"
+                placeholder="Area or address"
                 autoComplete="street-address"
+                aria-invalid={!!errors.pickup}
+                className={cn(field, "pl-9")}
                 {...register("pickup")}
               />
-              <FieldError message={errors.pickup?.message} />
             </div>
-            <div>
-              <label
-                htmlFor="enquiry-drop"
-                className="mb-1.5 block text-sm font-semibold text-navy-800"
-              >
-                {dropLabel}
-              </label>
-              <Input
-                id="enquiry-drop"
-                placeholder={dropPlaceholder}
-                {...register("drop")}
-              />
-              <FieldError message={errors.drop?.message} />
-            </div>
+            <FieldError message={errors.pickup?.message} />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <span className="mb-1.5 block text-sm font-semibold text-navy-800">
-                Travel date
-              </span>
-              <Controller
-                name="date"
-                control={control}
-                render={({ field }) => (
-                  <Popover>
-                    <PopoverTrigger
-                      className={cn(
-                        "flex h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm font-normal ring-offset-background transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-                        !field.value && "text-muted-foreground",
-                      )}
-                    >
-                      <CalendarDays
-                        className="mr-2 h-4 w-4 shrink-0"
-                        aria-hidden="true"
-                      />
-                      {field.value
-                        ? format(field.value, "PPP")
-                        : "Pick a date"}
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={field.value}
-                        onSelect={field.onChange}
-                        disabled={{ before: new Date() }}
-                      />
-                    </PopoverContent>
-                  </Popover>
-                )}
-              />
-              <FieldError message={errors.date?.message} />
+          <div className="col-span-2">
+            <Label htmlFor="enquiry-drop">
+              {tripType === "tour" ? "Choose a tour" : tripType === "airport" ? "Airport terminal" : "Drop"}
+            </Label>
+            <div className="relative">
+              <MapPin aria-hidden="true" className="pointer-events-none absolute top-4 left-3 size-4 text-navy-800" />
+              {tripType === "tour" ? (
+                <select id="enquiry-drop" aria-invalid={!!errors.drop} className={cn(field, "pl-9")} {...register("drop")}>
+                  <option value="">Select a tour</option>
+                  {packages.map((pkg) => (
+                    <option key={pkg.slug} value={pkg.title}>
+                      {pkg.title}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <input
+                  id="enquiry-drop"
+                  placeholder={tripType === "airport" ? "RGIA Shamshabad" : "Where are you going?"}
+                  aria-invalid={!!errors.drop}
+                  className={cn(field, "pl-9")}
+                  {...register("drop")}
+                />
+              )}
             </div>
-            <div>
-              <label
-                htmlFor="enquiry-time"
-                className="mb-1.5 block text-sm font-semibold text-navy-800"
-              >
-                Pickup time
-              </label>
-              <Input id="enquiry-time" type="time" {...register("time")} />
-              <FieldError message={errors.time?.message} />
-            </div>
+            <FieldError message={errors.drop?.message} />
           </div>
 
           <div>
-            <span className="mb-1.5 block text-sm font-semibold text-navy-800">
-              Vehicle
-            </span>
-            <Controller
-              name="vehicle"
-              control={control}
-              render={({ field }) => (
-                <Select value={field.value} onValueChange={field.onChange}>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Any vehicle" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="Any vehicle">Any vehicle</SelectItem>
-                    {fleet.map((vehicle) => (
-                      <SelectItem key={vehicle.slug} value={vehicle.name}>
-                        {vehicle.name} ({vehicle.seatsLabel} seater)
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              )}
-            />
-            <FieldError message={errors.vehicle?.message} />
+            <Label htmlFor="enquiry-date">Date</Label>
+            {picker("date", date, "Select date", CalendarDays)}
+            <FieldError message={errors.date?.message} />
+          </div>
+          <div>
+            <Label htmlFor="enquiry-time">Time</Label>
+            {picker("time", time, "Select time", Clock)}
+            <FieldError message={errors.time?.message} />
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="enquiry-name"
-                className="mb-1.5 block text-sm font-semibold text-navy-800"
-              >
-                Your name
-              </label>
-              <Input
-                id="enquiry-name"
-                placeholder="Full name"
-                autoComplete="name"
-                {...register("name")}
-              />
-              <FieldError message={errors.name?.message} />
-            </div>
-            <div>
-              <label
-                htmlFor="enquiry-phone"
-                className="mb-1.5 block text-sm font-semibold text-navy-800"
-              >
-                Phone number
-              </label>
-              <Input
-                id="enquiry-phone"
-                type="tel"
-                inputMode="numeric"
-                placeholder="10-digit mobile number"
-                autoComplete="tel"
-                {...register("phone")}
-              />
-              <FieldError message={errors.phone?.message} />
-            </div>
-          </div>
+          <Controller
+            name="passengers"
+            control={control}
+            render={({ field: { value, onChange } }) => (
+              <div className="col-span-2 flex items-center justify-between gap-3">
+                <span id="enquiry-passengers" className="text-sm font-medium text-navy-800">
+                  Passengers
+                </span>
+                <div role="group" aria-labelledby="enquiry-passengers" className="flex items-center rounded-btn border border-input">
+                  <button
+                    type="button"
+                    aria-label="Fewer passengers"
+                    disabled={value <= 1}
+                    onClick={() => onChange(value - 1)}
+                    className="flex size-12 cursor-pointer items-center justify-center rounded-btn disabled:cursor-default disabled:opacity-30"
+                  >
+                    <Minus className="size-4" aria-hidden="true" />
+                  </button>
+                  <output aria-live="polite" className="w-8 text-center text-base font-semibold tabular-nums">
+                    {value}
+                  </output>
+                  <button
+                    type="button"
+                    aria-label="More passengers"
+                    disabled={value >= 20}
+                    onClick={() => onChange(value + 1)}
+                    className="flex size-12 cursor-pointer items-center justify-center rounded-btn disabled:cursor-default disabled:opacity-30"
+                  >
+                    <Plus className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+            )}
+          />
+        </div>
 
-          <Button
-            type="submit"
-            className="h-11 w-full bg-gold-500 text-base font-semibold text-navy-900 hover:bg-gold-300"
-          >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
-            Get Fare on WhatsApp
-          </Button>
-          <p className="text-center text-xs text-muted-foreground">
-            No advance needed to enquire — confirm only after we share the
-            fare. We reply on WhatsApp, usually within minutes.
-          </p>
-        </form>
-      </CardContent>
-    </Card>
+        <Button type="submit" variant="gold" size="lg" className="mt-4 w-full">
+          <MessageCircle aria-hidden="true" />
+          Get fare on WhatsApp
+        </Button>
+        <p className="mt-2 text-center text-sm text-muted-foreground">
+          Reply on WhatsApp in a few minutes.
+        </p>
+      </form>
+    </div>
   );
 }

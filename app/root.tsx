@@ -16,10 +16,12 @@ import { Toaster } from "./components/ui/sonner";
 import { site } from "./data/site";
 import { callLink } from "./lib/whatsapp";
 import "./app.css";
+import { LazyMotion, MotionConfig } from "motion/react";
+import { HERO_PHOTO } from "./data/photos";
+import { sized } from "./lib/image";
+import fontUrl from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 
 // TODO: replace with client photos
-const HERO_IMAGE_URL =
-  "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1920&auto=format&fit=crop";
 
 const ogImage = `${site.siteUrl}/og-image.png`;
 
@@ -29,39 +31,47 @@ export const links: LinksFunction = () => [
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   { rel: "manifest", href: "/manifest.webmanifest" },
   { rel: "preconnect", href: "https://images.unsplash.com" },
-  { rel: "preload", as: "image", href: HERO_IMAGE_URL },
+  {
+    rel: "preload",
+    as: "image",
+    imageSrcSet: [960, 1280, 1920]
+      .map((width) => `${sized(HERO_PHOTO, width as 960)} ${width}w`)
+      .join(", "),
+    imageSizes: "100vw",
+  },
+  { rel: "preload", as: "font", type: "font/woff2", href: fontUrl, crossOrigin: "anonymous" },
 ];
 
 export const meta: MetaFunction = () => [
-  { title: "Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad" },
+  { title: "Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad" },
   {
     name: "description",
     content:
-      "Trusted cabs, tempo travellers & tour packages from Hyderabad — car rental in KPHB and Kukatpally, airport cabs, outstation trips and Tirupati tour packages. Open 24/7, 365 days.",
+      "Cabs, tempo travellers & tour packages from Hyderabad, car rental in KPHB and Kukatpally, airport cabs, outstation trips and Tirupati tour packages. Open 24/7, 365 days.",
   },
   { name: "theme-color", content: "#0B1F3A" },
   { property: "og:type", content: "website" },
   { property: "og:site_name", content: site.name },
   {
     property: "og:title",
-    content: "Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad",
+    content: "Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad",
   },
   {
     property: "og:description",
     content:
-      "Trusted cabs, tempo travellers & tour packages from Hyderabad — available 24/7, 365 days.",
+      "Cabs, tempo travellers & tour packages from Hyderabad, available 24/7, 365 days.",
   },
   { property: "og:url", content: site.siteUrl },
   { property: "og:image", content: ogImage },
   { name: "twitter:card", content: "summary_large_image" },
   {
     name: "twitter:title",
-    content: "Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad",
+    content: "Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad",
   },
   {
     name: "twitter:description",
     content:
-      "Trusted cabs, tempo travellers & tour packages from Hyderabad — available 24/7, 365 days.",
+      "Cabs, tempo travellers & tour packages from Hyderabad, available 24/7, 365 days.",
   },
   { name: "twitter:image", content: ogImage },
 ];
@@ -86,9 +96,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
-    <div className="flex min-h-screen flex-col bg-cream pb-16 md:pb-0">
+    <LazyMotion features={() => import("./lib/motion-features").then((m) => m.default)}>
+    <MotionConfig reducedMotion="user">
+    <div className="flex min-h-screen flex-col bg-cream">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-100 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <main className="grow">
+      <main id="main" className="grow">
         <Outlet />
       </main>
       <Footer />
@@ -96,6 +114,8 @@ export default function App() {
       <MobileActionBar />
       <Toaster />
     </div>
+    </MotionConfig>
+    </LazyMotion>
   );
 }
 
@@ -105,9 +125,9 @@ export function ErrorBoundary({ error }: { error: unknown }) {
   const heading = is404 ? "Page not found" : "Something went wrong";
   const details = is404
     ? "The page you are looking for does not exist or may have moved. Please check the address, or go back home and we will help you plan your trip."
-    : "Something went wrong while loading this page. Please try again, or call us — we are awake when you are.";
+    : "Something went wrong while loading this page. Please try again, or call us, we are awake when you are.";
   // import.meta.env needs vite/client types, which the scoped typecheck
-  // does not load — read it through a cast instead.
+  // does not load, read it through a cast instead.
   const isDev =
     (import.meta as unknown as { env?: { DEV?: boolean } }).env?.DEV === true;
   const stack = !is404 && isDev && error instanceof Error ? error.stack : undefined;
@@ -115,7 +135,7 @@ export function ErrorBoundary({ error }: { error: unknown }) {
   return (
     <div className="flex min-h-screen flex-col bg-navy-900">
       <main className="flex grow flex-col items-center justify-center px-4 py-16 text-center sm:px-6">
-        <Link to="/" aria-label="Ganadeep Sai Tours & Travels — home">
+        <Link to="/" aria-label="Ganadeep Sai Tours & Travels, home">
           <img
             src="/brand/logo-full-white.svg"
             alt="Ganadeep Sai Tours & Travels"

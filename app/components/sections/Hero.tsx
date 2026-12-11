@@ -1,80 +1,65 @@
-import { Clock, ShieldCheck, Snowflake, Wallet } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { site } from "../../data/site";
-import { telLink } from "../../lib/whatsapp";
+import { Car, Clock, MapPin, Plane } from "lucide-react";
+import { facts } from "../../data/site";
+import { HERO_PHOTO } from "../../data/photos";
+import { sized } from "../../lib/image";
 import { QuickEnquiry } from "./QuickEnquiry";
 
-const trustChips = [
-  { label: "24/7 Available", Icon: Clock },
-  { label: "Verified Drivers", Icon: ShieldCheck },
-  { label: "Clean AC Vehicles", Icon: Snowflake },
-  { label: "Transparent Pricing", Icon: Wallet },
-];
+const icons = [Clock, Car, Plane, MapPin];
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
-    <section className="relative overflow-hidden bg-navy-900">
-      {/* TODO: replace with client photos */}
+    <section data-hero className="relative -mt-16 flex flex-col overflow-hidden bg-navy-950 md:-mt-20 lg:min-h-svh">
       <img
-        src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=1920&auto=format&fit=crop"
-        alt="Tour vehicle driving on an open highway at golden hour"
+        src={sized(HERO_PHOTO, 1280)}
+        srcSet={`${sized(HERO_PHOTO, 960)} 960w, ${sized(HERO_PHOTO, 1280)} 1280w, ${sized(HERO_PHOTO, 1920)} 1920w`}
+        sizes="100vw"
+        alt="Hussain Sagar lake in Hyderabad at sunset"
         width={1920}
-        height={1080}
+        height={1440}
         fetchPriority="high"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full animate-settle object-cover brightness-105 saturate-110 max-md:animate-none"
       />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-navy-950/85 via-navy-800/60 to-navy-950/85"
-      />
-      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pt-12 pb-16 sm:px-6 md:pt-16 md:pb-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12 lg:px-8 lg:pt-20 lg:pb-24">
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-        >
-          <p className="text-xs font-semibold tracking-[0.2em] text-gold-300 uppercase">
-            Cabs &amp; Tour Packages · Hyderabad
-          </p>
-          <h1 className="mt-4 font-display text-4xl leading-[1.1] font-bold text-balance text-white sm:text-5xl lg:text-6xl">
-            Your Journey, <span className="text-gold-300">Our Responsibility</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/85">
-            Trusted cabs, tempo travellers &amp; tour packages from Hyderabad
-            — available 24/7, 365 days.
-          </p>
-          <ul className="mt-7 flex flex-wrap gap-2.5">
-            {trustChips.map(({ label, Icon }) => (
-              <li
-                key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3.5 py-1.5 text-sm font-medium text-white backdrop-blur-sm"
-              >
-                <Icon className="h-4 w-4 text-gold-300" aria-hidden="true" />
-                {label}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-7 text-sm text-white/80">
-            Prefer to talk? Call us now —{" "}
-            <a
-              href={telLink(site.primaryPhone)}
-              className="font-semibold text-gold-300 underline decoration-gold-500/60 underline-offset-4 transition-colors hover:text-gold-200"
-            >
-              {site.primaryPhone}
-            </a>{" "}
-            · answered 24/7.
-          </p>
-        </motion.div>
+      {/* Scrim behind the text: across the screen on phones, the left side on desktop.
+          The thin top and bottom shades keep the menu and the facts readable. */}
+      <div aria-hidden="true" className="absolute inset-0 bg-navy-950/60 lg:hidden" />
+      <div aria-hidden="true" className="absolute inset-y-0 left-0 w-3/4 bg-gradient-to-r from-navy-950/85 via-navy-950/60 to-transparent max-lg:hidden" />
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-navy-950/70 to-transparent" />
+      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-navy-950/90 to-transparent" />
 
-        <motion.div
-          initial={reduceMotion ? false : { opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
-        >
+      <div className="wrap relative grid grow content-center gap-6 pt-24 pb-10 md:pt-32 md:pb-14 lg:grid-cols-[1fr_28rem] lg:items-center lg:gap-12">
+        <div>
+          <h1 className="text-40 font-bold text-white md:text-56 xl:text-72">
+            <span className="block overflow-hidden pb-1">
+              <span className="block animate-line">Cabs and tours from</span>
+            </span>
+            <span className="block overflow-hidden pb-1">
+              <span className="block animate-line-late">
+                Hyderabad, <em className="font-accent font-normal whitespace-nowrap text-gold-300">any hour</em>
+              </span>
+            </span>
+          </h1>
+          <p className="mt-4 max-w-xl animate-fade text-base text-white md:text-xl">
+            Local, outstation, airport and pilgrimage trips. Sedans to 20-seater mini buses. Open
+            24/7, 365 days.
+          </p>
+        </div>
+        <div className="animate-rise">
           <QuickEnquiry />
-        </motion.div>
+        </div>
+      </div>
+
+      <div className="relative border-t border-white/25">
+        <ul aria-label="Good to know" className="wrap grid gap-3 py-4 sm:grid-cols-2 lg:grid-cols-4">
+          {facts.map((fact, index) => {
+            const Icon = icons[index];
+            return (
+              <li key={fact} className="flex items-center gap-3 text-sm font-semibold text-white">
+                <Icon className="size-5 shrink-0 text-gold-300" aria-hidden="true" />
+                {fact}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </section>
   );

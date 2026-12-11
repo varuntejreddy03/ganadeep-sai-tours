@@ -20,13 +20,13 @@ export const packages: Package[] = [
     highlights: ["Charminar and Old City", "Golconda Fort", "Hussain Sagar and Tank Bund", "Salar Jung Museum"],
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1587474260584-136574528ed5?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Charminar in Hyderabad",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Tomb_of_Hayath_Bakshi_Begum_01.jpg/1280px-Tomb_of_Hayath_Bakshi_Begum_01.jpg",
+    imageAlt: "Qutb Shahi tomb in Hyderabad",
     itinerary: [
       {
         day: "Morning",
         title: "Old City and Charminar",
-        text: "Start at Charminar and the Old City — walk the lanes around Laad Bazaar, see Mecca Masjid, and enjoy the morning buzz of the city.",
+        text: "Start at Charminar and the Old City, walk the lanes around Laad Bazaar, see Mecca Masjid, and enjoy the morning buzz of the city.",
       },
       {
         day: "Afternoon",
@@ -49,7 +49,7 @@ export const packages: Package[] = [
     faqs: [
       {
         q: "How long does the Hyderabad city tour take?",
-        a: "It is a full-day trip, usually 8 hours. You can extend it if you want to add more places — extra hours are charged at the rate quoted before the trip.",
+        a: "It is a full-day trip, usually 8 hours. You can extend it if you want to add more places, extra hours are charged at the rate quoted before the trip.",
       },
       {
         q: "Can we choose which places to visit?",
@@ -68,8 +68,8 @@ export const packages: Package[] = [
     highlights: ["Full day at Ramoji Film City", "Film sets and studio tour", "Live shows and gardens", "Family-friendly day out"],
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Historic architecture in India, evoking a film-city visit",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Garden_Ramoji_17_03_2012.JPG/1280px-Garden_Ramoji_17_03_2012.JPG",
+    imageAlt: "Gardens at Ramoji Film City",
     itinerary: [
       {
         day: "Morning",
@@ -79,7 +79,7 @@ export const packages: Package[] = [
       {
         day: "Afternoon",
         title: "Sets, shows and gardens",
-        text: "Spend the day exploring the film sets, studio tour, live shows and gardens at your own pace — the vehicle stays parked for the day.",
+        text: "Spend the day exploring the film sets, studio tour, live shows and gardens at your own pace, the vehicle stays parked for the day.",
       },
       {
         day: "Evening",
@@ -115,8 +115,8 @@ export const packages: Package[] = [
     highlights: ["Tirumala Balaji darshan", "Padmavathi Temple, Tiruchanur", "Kapila Theertham", "Comfortable overnight halt"],
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Temple in India at sunrise",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Tirumala_temple_231.jpg/1280px-Tirumala_temple_231.jpg",
+    imageAlt: "Tirumala Venkateswara temple",
     itinerary: [
       {
         day: "Day 1",
@@ -167,8 +167,8 @@ export const packages: Package[] = [
     highlights: ["Mallikarjuna Jyotirlinga darshan", "Srisailam Dam and reservoir", "Nallamala forest drive", "Sakshi Ganapathi Temple"],
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1561361513-2d000a50f0dc?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Hills and reservoir landscape near Srisailam",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Srisailam_Dam_%28Perspective%29.jpg/1280px-Srisailam_Dam_%28Perspective%29.jpg",
+    imageAlt: "Srisailam Dam",
     itinerary: [
       {
         day: "Day 1",
@@ -200,11 +200,11 @@ export const packages: Package[] = [
     faqs: [
       {
         q: "Can Srisailam be done in one day?",
-        a: "It is a long drive, so we recommend two days to keep it comfortable, especially with elderly travellers or children. A one-day trip is possible if you leave very early — ask us and we will plan it.",
+        a: "It is a long drive, so we recommend two days to keep it comfortable, especially with elderly travellers or children. A one-day trip is possible if you leave very early, ask us and we will plan it.",
       },
       {
         q: "Is the forest road safe?",
-        a: "Yes, the road through Nallamala is well travelled, and our drivers know it well. Night driving on the forest stretch is restricted, so we plan the timings accordingly.",
+        a: "The road runs through the Nallamala forest. Night driving on the forest stretch is restricted, so we plan the timings accordingly.",
       },
       {
         q: "What is the best time to visit Srisailam?",
@@ -219,8 +219,8 @@ export const packages: Package[] = [
     highlights: ["Sri Lakshmi Narasimha Swamy Temple", "Hilltop temple views", "Easy day trip from Hyderabad", "Suitable for all ages"],
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Temple town in India",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Yadagirigutta_temple_main_Gopuram.jpg/1280px-Yadagirigutta_temple_main_Gopuram.jpg",
+    imageAlt: "Golden gopuram of the Yadagirigutta temple",
     itinerary: [
       {
         day: "Morning",
@@ -247,7 +247,7 @@ export const packages: Package[] = [
     faqs: [
       {
         q: "Is Yadagirigutta a one-day trip?",
-        a: "Yes, it is an easy day trip from Hyderabad — about two hours each way — and you are back home by evening.",
+        a: "Yes, it is an easy day trip from Hyderabad, about two hours each way, and you are back home by evening.",
       },
       {
         q: "Is the temple climb difficult?",
@@ -266,8 +266,8 @@ export const packages: Package[] = [
     highlights: ["Kanaka Durga Temple darshan", "Prakasam Barrage", "Krishna River views", "Bhavani Island (optional)"],
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1595658658481-d53d3f999875?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "River and city landscape in Andhra Pradesh",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Indrakeeladri_and_Prakasam_Barrage_from_Tadepalli_%2802%29.jpg/1280px-Indrakeeladri_and_Prakasam_Barrage_from_Tadepalli_%2802%29.jpg",
+    imageAlt: "Indrakeeladri hill and Prakasam Barrage, Vijayawada",
     itinerary: [
       {
         day: "Morning",
@@ -313,8 +313,8 @@ export const packages: Package[] = [
     highlights: ["Araku Valley and coffee gardens", "Borra Caves", "Vizag beaches and RK Beach", "Eastern Ghats train-route views"],
     // TODO: replace with client photos
     image:
-      "https://images.unsplash.com/photo-1561361058-c24cecae35ca?q=80&w=1200&auto=format&fit=crop",
-    imageAlt: "Green valley and hills in the Eastern Ghats",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Araku_Valley%2C_Visakhapatnam.jpg/1280px-Araku_Valley%2C_Visakhapatnam.jpg",
+    imageAlt: "Araku Valley hills",
     itinerary: [
       {
         day: "Day 1",
@@ -341,11 +341,11 @@ export const packages: Package[] = [
     faqs: [
       {
         q: "How many days do I need for Araku Valley?",
-        a: "Three days works well from Hyderabad — one day to reach Vizag, one day in Araku, and one day to return. We can extend it if you want more time in Vizag.",
+        a: "Three days works well from Hyderabad, one day to reach Vizag, one day in Araku, and one day to return. We can extend it if you want more time in Vizag.",
       },
       {
         q: "Is the ghat road to Araku safe?",
-        a: "Yes, the road is well maintained and our drivers are experienced on ghat routes. We drive it in daylight and plan the timings so the climb is unhurried.",
+        a: "It is a ghat road. We drive it in daylight and plan the timings so the climb is unhurried.",
       },
       {
         q: "What is the best season for Araku?",
@@ -357,7 +357,7 @@ export const packages: Package[] = [
     slug: "goa-trip",
     title: "Goa",
     duration: "3 days 2 nights",
-    highlights: ["North Goa beaches — Baga and Calangute", "Old Goa churches", "Cruise and water activities (optional)", "Relaxed beach evenings"],
+    highlights: ["North Goa beaches, Baga and Calangute", "Old Goa churches", "Cruise and water activities (optional)", "Relaxed beach evenings"],
     // TODO: replace with client photos
     image:
       "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?q=80&w=1200&auto=format&fit=crop",
@@ -371,7 +371,7 @@ export const packages: Package[] = [
       {
         day: "Day 2",
         title: "Beaches and Old Goa",
-        text: "A full day in Goa — Baga and Calangute beaches in the morning, the churches of Old Goa in the afternoon, and a relaxed evening by the beach.",
+        text: "A full day in Goa, Baga and Calangute beaches in the morning, the churches of Old Goa in the afternoon, and a relaxed evening by the beach.",
       },
       {
         day: "Day 3",
@@ -388,7 +388,7 @@ export const packages: Package[] = [
     faqs: [
       {
         q: "Is Goa a road trip or should we fly?",
-        a: "Both work. This package is a road trip from Hyderabad, which suits groups who want the vehicle with them in Goa. If you prefer to fly, we can arrange airport transfers in Hyderabad and a vehicle in Goa — ask us.",
+        a: "Both work. This package is a road trip from Hyderabad, which suits groups who want the vehicle with them in Goa. If you prefer to fly, we can arrange airport transfers in Hyderabad and a vehicle in Goa, ask us.",
       },
       {
         q: "Can we customise the Goa itinerary?",

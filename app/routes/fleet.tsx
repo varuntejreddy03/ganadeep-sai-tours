@@ -1,15 +1,18 @@
 import { useState } from "react";
 import type { MetaFunction } from "react-router";
 import { FleetCard } from "../components/shared/FleetCard";
-import { SectionHeading } from "../components/shared/SectionHeading";
 import { site } from "../data/site";
 import { fleet } from "../data/fleet";
 import { cn } from "../lib/utils";
+import { CtaBanner } from "../components/sections/CtaBanner";
+import { FleetCompare } from "../components/sections/FleetCompare";
+import { HowItWorks } from "../components/sections/HowItWorks";
+import { PageHero } from "../components/shared/PageHero";
 
 const title =
-  "Our Fleet | Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad";
+  "Our Fleet | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
 const description =
-  "Sedan, SUV, Innova Crysta, tempo traveller, Urbania and mini bus on hire in Hyderabad — clean AC vehicles with verified drivers. Filter by seats and enquire on Call or WhatsApp.";
+  "Sedan, SUV, Innova Crysta, tempo traveller, Urbania and mini bus on hire in Hyderabad, AC vehicles with drivers. Filter by seats and enquire on Call or WhatsApp.";
 const canonical = `${site.siteUrl}/fleet`;
 const ogImage = `${site.siteUrl}/og-image.png`;
 
@@ -31,11 +34,11 @@ export const meta: MetaFunction = () => [
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Fleet — Ganadeep Sai Tours & Travels",
+  name: "Fleet, Ganadeep Sai Tours & Travels",
   itemListElement: fleet.map((vehicle, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: `${vehicle.name} (${vehicle.models})`,
+    name: vehicle.name,
     url: `${site.siteUrl}/fleet`,
     description: vehicle.bestFor,
   })),
@@ -62,33 +65,21 @@ export default function Fleet() {
   const visible = fleet.filter((vehicle) => matchesFilter(vehicle.seats, filter));
 
   return (
-    <div className="pb-20 md:pb-0">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="bg-navy-800 py-14 md:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold tracking-[0.2em] text-gold-300 uppercase">
-            Our fleet
-          </p>
-          <h1 className="mt-3 max-w-2xl font-display text-4xl leading-tight font-bold text-balance text-white md:text-5xl">
-            Clean, well-kept vehicles for every group size
-          </h1>
-          <p className="mt-4 max-w-2xl leading-relaxed text-white/75">
-            From a sedan for two to a mini bus for twenty — every vehicle is
-            air-conditioned, cleaned before each trip and driven by a verified
-            local driver. Call for the best price on any vehicle.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Vehicles for every group size"
+        text="From a sedan for four to a mini bus for twenty, all with drivers."
+        image="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Toyota_Innova_Crysta_2.4_Z_front_right.jpg/1280px-Toyota_Innova_Crysta_2.4_Z_front_right.jpg"
+        message="Hello Ganadeep Sai Tours, I want to hire a vehicle. Please share the options."
+      />
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
-        <SectionHeading
-          eyebrow="Choose your vehicle"
-          title="Filter by seats"
-          description="Pick the size that fits your group — every card has Call and WhatsApp buttons, so you can check the fare in a minute."
-        />
+        <h2 className="sr-only">Filter by seats</h2>
+        <p className="mb-4 text-base text-muted-foreground">All vehicles are air-conditioned.</p>
         <div
           className="mb-8 flex flex-wrap gap-2"
           role="group"
@@ -111,21 +102,24 @@ export default function Fleet() {
             </button>
           ))}
         </div>
-        <p className="mb-6 text-sm text-muted-foreground" aria-live="polite">
+        <p className="sr-only" aria-live="polite">
           Showing {visible.length} of {fleet.length} vehicles.
         </p>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((vehicle) => (
-            <FleetCard key={vehicle.slug} vehicle={vehicle} />
+            <FleetCard key={vehicle.slug} vehicle={vehicle} detailed />
           ))}
         </div>
         {visible.length === 0 ? (
           <p className="mt-8 text-center text-muted-foreground">
-            No vehicles match this filter. Try another size, or call us — we
+            No vehicles match this filter. Try another size, or call us, we
             will find the right vehicle for your group.
           </p>
         ) : null}
       </section>
+      <FleetCompare />
+      <HowItWorks />
+      <CtaBanner />
     </div>
   );
 }

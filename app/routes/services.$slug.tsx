@@ -7,23 +7,28 @@ import { CTAButtons } from "../components/shared/CTAButtons";
 import { SectionHeading } from "../components/shared/SectionHeading";
 import { site } from "../data/site";
 import { getVehicle } from "../data/fleet";
-import { getService } from "../data/services";
+import { getService, services } from "../data/services";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "../components/ui/accordion";
+import { ArrowLeft } from "lucide-react";
+import { HowItWorks } from "../components/sections/HowItWorks";
+import { PageHero } from "../components/shared/PageHero";
+import { ServiceCard } from "../components/shared/ServiceCard";
+import { buttonVariants } from "../components/ui/button";
 
 const ogImage = `${site.siteUrl}/og-image.png`;
 
 export const meta: MetaFunction = ({ params }) => {
   const service = getService(params.slug ?? "");
   const title = service
-    ? `${service.title} | Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad`
-    : "Service | Ganadeep Sai Tours & Travels – Cabs & Tour Packages in Hyderabad";
+    ? `${service.title} | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad`
+    : "Service | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
   const description = service
-    ? `${service.short} Book from KPHB Colony, Hyderabad — clean AC vehicles, verified drivers and fares quoted upfront on call or WhatsApp, 24/7.`
+    ? `${service.short} Book from KPHB Colony, Hyderabad, call or WhatsApp for the fare, 24/7.`
     : "Cab and tour services from Ganadeep Sai Tours & Travels, KPHB Colony, Hyderabad.";
   const canonical = service
     ? `${site.siteUrl}/services/${service.slug}`
@@ -94,56 +99,34 @@ export default function ServiceDetail() {
   };
 
   return (
-    <div className="pb-20 md:pb-0">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className="relative overflow-hidden bg-navy-900">
-        {/* TODO: replace with client photos */}
-        <img
-          src={service.image}
-          alt={service.imageAlt}
-          width={1200}
-          height={800}
-          loading="lazy"
-          className="absolute inset-0 h-full w-full object-cover opacity-40"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-navy-950/70 via-navy-800/50 to-navy-950/80"
-        />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
-          <p className="text-sm font-semibold text-gold-300">
-            <Link to="/services" className="underline underline-offset-4 hover:text-gold-200">
-              Services
-            </Link>
-            {" / "}
-            {service.title}
-          </p>
-          <h1 className="mt-4 max-w-3xl font-display text-4xl leading-tight font-bold text-balance text-white md:text-5xl">
-            {service.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-white/85">
-            {service.short}
-          </p>
-          <CTAButtons
-            whatsappMessage={`Hello Ganadeep Sai Tours, I want to enquire about ${service.title}. Please share the fare details.`}
-            size="lg"
-            className="mt-8"
-          />
-        </div>
-      </section>
+      <PageHero
+        title={service.title}
+        text={service.short}
+        image={service.image}
+        alt={service.imageAlt}
+        message={`Hello Ganadeep Sai Tours, I want to enquire about ${service.title}. Please share the fare details.`}
+      >
+        <Link to="/services" className={buttonVariants({ variant: "secondary" })}>
+          <ArrowLeft aria-hidden="true" />
+          All services
+        </Link>
+      </PageHero>
 
       <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
           <div>
             <SectionHeading
               align="left"
-              eyebrow="About this service"
               title="What you get"
-              description={service.description}
-            />
+              />
+            <p className="-mt-4 mb-6 leading-relaxed text-muted-foreground">
+              {service.description}
+            </p>
             <ul className="space-y-3">
               {service.included.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-base leading-relaxed">
@@ -164,8 +147,7 @@ export default function ServiceDetail() {
               {service.bestFor}
             </p>
             <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-              Fares are quoted upfront on call or WhatsApp before you confirm
-              — no surge pricing, no last-minute changes to the agreed fare.
+              We confirm the fare on call or WhatsApp before you book.
               Tolls, parking and driver allowance, where they apply, are
               explained in the quote.
             </p>
@@ -181,14 +163,25 @@ export default function ServiceDetail() {
         <section className="bg-white py-14 md:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <SectionHeading
-              eyebrow="Fleet that fits"
               title="Vehicles that suit this trip"
-              description="Every vehicle is air-conditioned, cleaned before the trip and driven by a verified local driver."
             />
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {vehicles.map((vehicle) => (
                 <FleetCard key={vehicle.slug} vehicle={vehicle} />
               ))}
+              {/* Fills what is left of the last row with something useful. */}
+              {vehicles.length % 3 !== 0 ? (
+                <div
+                  className={`flex flex-col items-start justify-center gap-4 rounded-2xl border border-border bg-cream p-6 ${vehicles.length % 2 ? "" : "sm:col-span-2"} ${vehicles.length % 3 === 1 ? "lg:col-span-2" : "lg:col-span-1"}`}
+                >
+                  <h3 className="text-22 font-bold">Not sure which one?</h3>
+                  <p className="text-base text-muted-foreground">
+                    Tell us how many people and bags, and where you are going. We suggest a vehicle
+                    and confirm the fare before you book.
+                  </p>
+                  <CTAButtons whatsappMessage={`Hi, please suggest a vehicle for ${service.title.toLowerCase()}.`} />
+                </div>
+              ) : null}
             </div>
           </div>
         </section>
@@ -196,7 +189,6 @@ export default function ServiceDetail() {
 
       <section className="mx-auto max-w-3xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
         <SectionHeading
-          eyebrow="Good to know"
           title={`Questions about ${service.title}`}
         />
         <Accordion type="single" collapsible className="w-full">
@@ -211,6 +203,20 @@ export default function ServiceDetail() {
             </AccordionItem>
           ))}
         </Accordion>
+      </section>
+
+      <HowItWorks />
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+        <SectionHeading title="Other services" />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {services
+            .filter((other) => other.slug !== service.slug)
+            .slice(0, 3)
+            .map((other) => (
+              <ServiceCard key={other.slug} service={other} />
+            ))}
+        </div>
       </section>
 
       <CtaBanner />

@@ -12,5 +12,6 @@ export default [
   route("privacy-policy", "routes/privacy-policy.tsx"),
   route("terms", "routes/terms.tsx"),
   route("cancellation-policy", "routes/cancellation-policy.tsx"),
+  route("photo-credits", "routes/photo-credits.tsx"),
   route("*", "routes/$.tsx"),
 ] satisfies RouteConfig;

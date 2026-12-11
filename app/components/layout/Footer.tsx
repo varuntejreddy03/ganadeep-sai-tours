@@ -70,30 +70,37 @@ const socials = [
   { label: "LinkedIn", href: site.linkedin, Icon: LinkedinIcon },
 ].filter((social) => social.href.trim() !== "");
 
+const legal = [
+  { to: "/privacy-policy", label: "Privacy" },
+  { to: "/terms", label: "Terms" },
+  { to: "/cancellation-policy", label: "Cancellation" },
+  { to: "/photo-credits", label: "Photo credits" },
+];
+
 export function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="bg-navy-900 text-white">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
+    <footer className="bg-navy-800 pb-14 text-white md:pb-0">
+      <div className="wrap">
+        <div className="grid gap-10 border-t border-white/15 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link to="/" aria-label="Ganadeep Sai Tours & Travels — home">
+          <Link to="/" aria-label="Ganadeep Sai Tours & Travels, home">
             <img
-              src="/brand/logo-full-white.svg"
+              src="/brand/logo-horizontal-white.svg"
               alt="Ganadeep Sai Tours & Travels"
               width={220}
               height={64}
               loading="lazy"
-              className="h-12 w-auto"
+              className="h-14 w-auto"
             />
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/70">
-            Cabs, tempo travellers and tour packages from Hyderabad — safe
-            rides, verified drivers and honest fares, day or night.
+          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/80">
+            Cabs, tempo travellers and tour packages from Hyderabad.
           </p>
-          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold-500/60 px-3 py-1.5 text-xs font-semibold tracking-wide text-gold-300">
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5 text-sm text-white">
             <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-            Open 24/7 — 365 days
+            {site.hoursShort}
           </p>
           {socials.length > 0 ? (
             <div className="mt-5 flex items-center gap-3">
@@ -104,29 +111,26 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Ganadeep Sai Tours on ${label}`}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-white/80 transition-colors hover:border-gold-500 hover:text-gold-300"
+                  className="inline-flex items-center gap-2 py-1 text-sm text-white/80 transition-colors duration-200 hover:text-gold-300"
                 >
-                  <Icon className="h-4.5 w-4.5" />
+                  <Icon className="size-5" />
+                  {label}
                 </a>
               ))}
             </div>
           ) : null}
         </div>
 
-        <nav aria-label="Quick links">
-          <h3 className="font-display text-lg font-bold text-white">
-            Quick Links
+        <nav aria-label="Pages">
+          <h3 className="text-base font-bold text-white">
+            Pages
           </h3>
-          <span
-            aria-hidden="true"
-            className="mt-2 block h-0.5 w-10 rounded-full bg-gold-500"
-          />
           <ul className="mt-4 space-y-2.5">
             {navLinks.map((link) => (
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="text-sm text-white/70 transition-colors hover:text-gold-300"
+                  className="text-sm text-white/80 transition-colors hover:text-gold-300"
                 >
                   {link.label}
                 </Link>
@@ -136,19 +140,15 @@ export function Footer() {
         </nav>
 
         <nav aria-label="Our services">
-          <h3 className="font-display text-lg font-bold text-white">
-            Our Services
+          <h3 className="text-base font-bold text-white">
+            Services
           </h3>
-          <span
-            aria-hidden="true"
-            className="mt-2 block h-0.5 w-10 rounded-full bg-gold-500"
-          />
           <ul className="mt-4 space-y-2.5">
             {services.map((service) => (
               <li key={service.slug}>
                 <Link
                   to={`/services/${service.slug}`}
-                  className="text-sm text-white/70 transition-colors hover:text-gold-300"
+                  className="text-sm text-white/80 transition-colors hover:text-gold-300"
                 >
                   {service.title}
                 </Link>
@@ -158,14 +158,10 @@ export function Footer() {
         </nav>
 
         <div>
-          <h3 className="font-display text-lg font-bold text-white">
-            Contact Us
+          <h3 className="text-base font-bold text-white">
+            Contact
           </h3>
-          <span
-            aria-hidden="true"
-            className="mt-2 block h-0.5 w-10 rounded-full bg-gold-500"
-          />
-          <ul className="mt-4 space-y-3 text-sm text-white/70">
+          <ul className="mt-4 space-y-3 text-sm text-white/80">
             {site.phones.map((phone) => (
               <li key={phone}>
                 <a
@@ -203,38 +199,27 @@ export function Footer() {
                   className="mt-0.5 h-4 w-4 shrink-0 text-gold-500"
                   aria-hidden="true"
                 />
-                {site.address} — view on Google Maps
+                {site.address}
               </a>
             </li>
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-5 text-center sm:px-6 md:flex-row md:text-left lg:px-8">
-          <p className="text-xs text-white/60">
-            © {year} Ganadeep Sai Tours &amp; Travels. All rights reserved.
-          </p>
-          <div className="flex items-center gap-4 text-xs">
-            <Link
-              to="/privacy-policy"
-              className="text-white/60 transition-colors hover:text-gold-300"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              to="/terms"
-              className="text-white/60 transition-colors hover:text-gold-300"
-            >
-              Terms
-            </Link>
-            <Link
-              to="/cancellation-policy"
-              className="text-white/60 transition-colors hover:text-gold-300"
-            >
-              Cancellation Policy
-            </Link>
-          </div>
+      </div>
+
+      <div className="border-t border-white/15">
+        <div className="wrap flex flex-col justify-between gap-3 py-5 text-sm text-white/80 md:flex-row md:items-center">
+          <p>© {year} Ganadeep Sai Tours &amp; Travels</p>
+          <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            {legal.map(({ to, label }) => (
+              <li key={to}>
+                <Link to={to} className="transition-colors duration-200 hover:text-gold-300">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
