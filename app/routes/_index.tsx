@@ -1,17 +1,17 @@
 import type { MetaFunction } from "react-router";
-import { CtaBanner } from "../components/sections/CtaBanner";
 import { FleetCarousel } from "../components/sections/FleetCarousel";
-import { Intro } from "../components/sections/Intro";
 import { Hero } from "../components/sections/Hero";
-import { HowItWorks } from "../components/sections/HowItWorks";
-import { PackagesGrid } from "../components/sections/PackagesGrid";
-import { ServicesGrid } from "../components/sections/ServicesGrid";
+import { ReviewsGalleryBook } from "../components/sections/ReviewsGalleryBook";
+import { ServiceTiles } from "../components/sections/ServiceTiles";
+import { TourTiles } from "../components/sections/TourTiles";
+import { VisitUs } from "../components/sections/VisitUs";
+import { WhyUs } from "../components/sections/WhyUs";
 import { site } from "../data/site";
 
 const title =
   "Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
 const description =
-  "Car rental in KPHB & Kukatpally, cabs in Hyderabad, tempo traveller hire, Hyderabad airport cab and outstation trips, plus Tirupati, Srisailam & Goa tour packages. Open 24/7.";
+  "Cabs, tempo travellers and tour packages across Andhra Pradesh and Telangana, with tourist services all over India. Car rental in KPHB & Kukatpally, cabs in Hyderabad, tempo traveller hire, Hyderabad airport cab and outstation trips, plus Tirupati, Srisailam & Goa tour packages. Open 24/7.";
 const ogImage = `${site.siteUrl}/og-image.png`;
 
 export const meta: MetaFunction = () => [
@@ -47,6 +47,7 @@ const jsonLd = {
         addressRegion: "Telangana",
         addressCountry: "IN",
       },
+      areaServed: ["Andhra Pradesh", "Telangana", "India"],
       openingHours: "Mo-Su 00:00-23:59",
       logo: `${site.siteUrl}/brand/logo-full.png`,
       image: ogImage,
@@ -63,13 +64,12 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <Intro />
-      
-      <ServicesGrid />
+      <ServiceTiles />
       <FleetCarousel />
-      <PackagesGrid />
-      <HowItWorks />
-      <CtaBanner />
+      <TourTiles />
+      <WhyUs />
+      <ReviewsGalleryBook />
+      <VisitUs />
     </>
   );
 }

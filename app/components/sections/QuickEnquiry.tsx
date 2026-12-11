@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { z } from "zod";
 import { packages } from "../../data/packages";
 import { setMinToday, travelDate } from "../../lib/date";
+import { useT } from "../../lib/i18n";
 import { cn } from "../../lib/utils";
 import { buildWhatsAppLink } from "../../lib/whatsapp";
 import { Button } from "../ui/button";
@@ -48,24 +49,27 @@ function enquiryMessage(values: EnquiryValues) {
   return `Hi, I need ${trip} on ${showDate(values.date)} at ${showTime(values.time)} for ${people}. Please share the fare.`;
 }
 
-function Label({ htmlFor, children }: { htmlFor: string; children: React.ReactNode }) {
+function Label({ htmlFor, children }: { htmlFor: string; children: string }) {
+  const t = useT();
   return (
     <label htmlFor={htmlFor} className="mb-1 block text-sm font-medium text-navy-800">
-      {children}
+      {t(children)}
     </label>
   );
 }
 
 function FieldError({ message }: { message?: string }) {
+  const t = useT();
   if (!message) return null;
   return (
     <p role="alert" className="mt-1 text-sm text-destructive">
-      {message}
+      {t(message)}
     </p>
   );
 }
 
 export function QuickEnquiry() {
+  const t = useT();
   const {
     control,
     register,
@@ -114,7 +118,7 @@ export function QuickEnquiry() {
 
   return (
     <div className="rounded-2xl bg-white p-4 border border-border sm:p-8">
-      <h2 className="mb-4 text-30">Book your cab</h2>
+      <h2 className="mb-4 text-30">{t("Quick Enquiry / Booking")}</h2>
       <form onSubmit={handleSubmit(onSubmit)} aria-label="Get a fare on WhatsApp" noValidate>
         <fieldset className="mb-4">
           <legend className="sr-only">Trip type</legend>
@@ -140,7 +144,7 @@ export function QuickEnquiry() {
                     tripType === type.value ? "text-navy-800" : "text-muted-foreground",
                   )}
                 >
-                  {type.label}
+                  {t(type.label)}
                 </span>
               </label>
             ))}
@@ -154,7 +158,7 @@ export function QuickEnquiry() {
               <MapPin aria-hidden="true" className="pointer-events-none absolute top-4 left-3 size-4 text-navy-800" />
               <input
                 id="enquiry-pickup"
-                placeholder="Area or address"
+                placeholder={t("Area or address")}
                 autoComplete="street-address"
                 aria-invalid={!!errors.pickup}
                 className={cn(field, "pl-9")}
@@ -172,17 +176,17 @@ export function QuickEnquiry() {
               <MapPin aria-hidden="true" className="pointer-events-none absolute top-4 left-3 size-4 text-navy-800" />
               {tripType === "tour" ? (
                 <select id="enquiry-drop" aria-invalid={!!errors.drop} className={cn(field, "pl-9")} {...register("drop")}>
-                  <option value="">Select a tour</option>
+                  <option value="">{t("Select a tour")}</option>
                   {packages.map((pkg) => (
                     <option key={pkg.slug} value={pkg.title}>
-                      {pkg.title}
+                      {t(pkg.title)}
                     </option>
                   ))}
                 </select>
               ) : (
                 <input
                   id="enquiry-drop"
-                  placeholder={tripType === "airport" ? "RGIA Shamshabad" : "Where are you going?"}
+                  placeholder={tripType === "airport" ? "RGIA Shamshabad" : t("Where are you going?")}
                   aria-invalid={!!errors.drop}
                   className={cn(field, "pl-9")}
                   {...register("drop")}
@@ -194,12 +198,12 @@ export function QuickEnquiry() {
 
           <div>
             <Label htmlFor="enquiry-date">Date</Label>
-            {picker("date", date, "Select date", CalendarDays)}
+            {picker("date", date, t("Select date"), CalendarDays)}
             <FieldError message={errors.date?.message} />
           </div>
           <div>
             <Label htmlFor="enquiry-time">Time</Label>
-            {picker("time", time, "Select time", Clock)}
+            {picker("time", time, t("Select time"), Clock)}
             <FieldError message={errors.time?.message} />
           </div>
 
@@ -209,7 +213,7 @@ export function QuickEnquiry() {
             render={({ field: { value, onChange } }) => (
               <div className="col-span-2 flex items-center justify-between gap-3">
                 <span id="enquiry-passengers" className="text-sm font-medium text-navy-800">
-                  Passengers
+                  {t("Passengers")}
                 </span>
                 <div role="group" aria-labelledby="enquiry-passengers" className="flex items-center rounded-btn border border-input">
                   <button
@@ -241,10 +245,10 @@ export function QuickEnquiry() {
 
         <Button type="submit" variant="gold" size="lg" className="mt-4 w-full">
           <MessageCircle aria-hidden="true" />
-          Get fare on WhatsApp
+          {t("Get fare on WhatsApp")}
         </Button>
         <p className="mt-2 text-center text-sm text-muted-foreground">
-          Reply on WhatsApp in a few minutes.
+          {t("Reply on WhatsApp in a few minutes.")}
         </p>
       </form>
     </div>

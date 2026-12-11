@@ -1,8 +1,8 @@
-import { Clock, Heart, Mail, MapPin, Phone } from "lucide-react";
+import { Heart, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { Link } from "react-router";
 import { navLinks, site } from "../../data/site";
-import { services } from "../../data/services";
-import { telLink } from "../../lib/whatsapp";
+import { useT } from "../../lib/i18n";
+import { buildWhatsAppLink, telLink } from "../../lib/whatsapp";
 
 /**
  * Brand icons (Instagram / Facebook / LinkedIn) are drawn as inline SVGs:
@@ -79,133 +79,90 @@ const legal = [
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const t = useT();
+  const heading = "text-xl font-semibold text-gold-300";
+  const link = "transition-colors duration-200 hover:text-gold-300";
 
   return (
-    <footer className="bg-navy-800 pb-14 text-white md:pb-0">
-      <div className="wrap">
-        <div className="grid grid-cols-2 gap-x-4 gap-y-10 border-t border-white/15 py-12 md:py-14 lg:grid-cols-4 lg:gap-10">
-        <div className="col-span-2 md:col-span-1">
-          <Link to="/" aria-label="Ganadeep Sai Tours & Travels, home">
-            <img
-              src="/brand/logo-horizontal-white.svg"
-              alt="Ganadeep Sai Tours & Travels"
-              width={220}
-              height={64}
-              loading="lazy"
-              className="h-14 w-auto"
-            />
-          </Link>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/80">
-            Cabs, tempo travellers and tour packages from Hyderabad.
-          </p>
-          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/20 px-3 py-1.5 text-sm text-white">
-            <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-            {site.hoursShort}
-          </p>
-          {socials.length > 0 ? (
-            <div className="mt-5 flex items-center gap-3">
-              {socials.map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Ganadeep Sai Tours on ${label}`}
-                  className="inline-flex items-center gap-2 py-1 text-sm text-white/80 transition-colors duration-200 hover:text-gold-300"
-                >
-                  <Icon className="size-5" />
-                  {label}
-                </a>
-              ))}
-            </div>
-          ) : null}
+    <footer className="bg-navy-950 pb-14 text-white md:pb-0">
+      <div className="wrap grid gap-10 border-t border-gold-500/40 py-12 sm:grid-cols-2 lg:grid-cols-4">
+        <div>
+          <img src="/brand/logo-full-white.svg" alt="Ganadeep Sai Tours & Travels" width={220} height={120} className="h-24 w-auto" />
+          <p className="mt-4 max-w-xs text-white/80">{t("Cabs, tempo travellers and tour packages from Hyderabad.")}</p>
         </div>
-
-        <nav aria-label="Pages">
-          <h3 className="text-base font-bold text-white">
-            Pages
-          </h3>
-          <ul className="mt-4 space-y-2.5">
-            {navLinks.map((link) => (
-              <li key={link.to}>
-                <Link
-                  to={link.to}
-                  className="text-sm text-white/80 transition-colors hover:text-gold-300"
-                >
-                  {link.label}
-                </Link>
+        <nav aria-label="Footer">
+          <h2 className={heading}>{t("Quick Links")}</h2>
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-2 text-white/85">
+            {navLinks.map((item) => (
+              <li key={item.to}>
+                {item.hash ? (
+                  <a href={item.to} className={link}>
+                    {t(item.label)}
+                  </a>
+                ) : (
+                  <Link to={item.to} className={link}>
+                    {t(item.label)}
+                  </Link>
+                )}
               </li>
             ))}
           </ul>
         </nav>
-
-        <nav aria-label="Our services">
-          <h3 className="text-base font-bold text-white">
-            Services
-          </h3>
-          <ul className="mt-4 space-y-2.5">
-            {services.map((service) => (
-              <li key={service.slug}>
-                <Link
-                  to={`/services/${service.slug}`}
-                  className="text-sm text-white/80 transition-colors hover:text-gold-300"
-                >
-                  {service.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="col-span-2 md:col-span-1">
-          <h3 className="text-base font-bold text-white">
-            Contact
-          </h3>
-          <ul className="mt-4 space-y-3 text-sm text-white/80">
+        <div>
+          <h2 className={heading}>{t("Get In Touch")}</h2>
+          <ul className="mt-4 space-y-3 text-white/85">
             {site.phones.map((phone) => (
               <li key={phone}>
-                <a
-                  href={telLink(phone)}
-                  className="flex items-start gap-2.5 transition-colors hover:text-gold-300"
-                >
-                  <Phone
-                    className="mt-0.5 h-4 w-4 shrink-0 text-gold-500"
-                    aria-hidden="true"
-                  />
+                <a href={telLink(phone)} className={`${link} inline-flex items-center gap-2 font-semibold tabular-nums`}>
+                  <Phone className="size-4 text-gold-300" aria-hidden="true" />
                   {phone}
                 </a>
               </li>
             ))}
             <li>
-              <a
-                href={`mailto:${site.email}`}
-                className="flex items-start gap-2.5 break-all transition-colors hover:text-gold-300"
-              >
-                <Mail
-                  className="mt-0.5 h-4 w-4 shrink-0 text-gold-500"
-                  aria-hidden="true"
-                />
-                {site.email}
+              <a href={buildWhatsAppLink("Hi, I want to ask about a trip.")} target="_blank" rel="noopener noreferrer" className={`${link} inline-flex items-center gap-2`}>
+                <MessageCircle className="size-4 text-gold-300" aria-hidden="true" />
+                WhatsApp
               </a>
             </li>
             <li>
-              <a
-                href={site.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-2.5 transition-colors hover:text-gold-300"
-              >
-                <MapPin
-                  className="mt-0.5 h-4 w-4 shrink-0 text-gold-500"
-                  aria-hidden="true"
-                />
-                {site.address}
+              <a href={`mailto:${site.email}`} className={`${link} inline-flex items-center gap-2 break-all`}>
+                <Mail className="size-4 shrink-0 text-gold-300" aria-hidden="true" />
+                {site.email}
               </a>
+            </li>
+            <li className="flex items-start gap-2">
+              <MapPin className="mt-1 size-4 shrink-0 text-gold-300" aria-hidden="true" />
+              {t(site.address)}
             </li>
           </ul>
         </div>
-      </div>
-
+        <div>
+          <h2 className={heading}>{t("Follow Us")}</h2>
+          <ul className="mt-4 flex gap-3">
+            {socials.map(({ label, href, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex size-11 items-center justify-center rounded-full border border-gold-500/60 text-gold-300 transition-colors duration-200 hover:bg-gold-500 hover:text-navy-950"
+                >
+                  <Icon className="size-5" />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={site.reviewsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex h-11 items-center rounded-full bg-white px-5 text-sm font-semibold text-navy-800 hover:bg-gold-100"
+          >
+            {t("Google Reviews")}
+          </a>
+        </div>
       </div>
 
       <div className="border-t border-white/15">
@@ -215,7 +172,7 @@ export function Footer() {
             {legal.map(({ to, label }) => (
               <li key={to}>
                 <Link to={to} className="transition-colors duration-200 hover:text-gold-300">
-                  {label}
+                  {t(label)}
                 </Link>
               </li>
             ))}

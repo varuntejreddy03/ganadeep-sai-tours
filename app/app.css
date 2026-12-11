@@ -1,4 +1,5 @@
 @import "@fontsource-variable/instrument-sans";
+@import "@fontsource-variable/noto-sans-telugu";
 @import "@fontsource/instrument-serif/400.css";
 @import "@fontsource/instrument-serif/400-italic.css";
 @import "tailwindcss";
@@ -28,7 +29,7 @@
   --radius-btn: 0.625rem;
   --shadow-photo: inset 0 -2rem 2rem -1.5rem rgb(5 15 28 / 0.35);
   --duration-600: 600ms;
-  --breakpoint-nav: 56.25rem;
+  --breakpoint-nav: 68.75rem;
   --breakpoint-fab: 85rem;
   --font-accent: "Instrument Serif", Georgia, serif;
   --font-display: "Instrument Serif", Georgia, serif;
@@ -113,6 +114,21 @@
     background: var(--color-gold-500);
     color: var(--color-navy-950);
   }
+}
+
+/* Telugu: the serif and Instrument Sans have no Telugu letters, so swap the fonts. */
+html[lang="te"] {
+  --font-sans: "Noto Sans Telugu Variable", "Instrument Sans Variable", sans-serif;
+  --font-display: "Noto Sans Telugu Variable", "Instrument Sans Variable", sans-serif;
+  --font-accent: "Noto Sans Telugu Variable", "Instrument Sans Variable", sans-serif;
+}
+
+html[lang="te"] h1,
+html[lang="te"] h2,
+html[lang="te"] h3 {
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.25;
 }
 
 /* Outside the layers, so it wins over font-bold utilities: the serif has one weight. */
