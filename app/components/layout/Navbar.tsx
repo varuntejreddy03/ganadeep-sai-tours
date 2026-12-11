@@ -19,65 +19,67 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Inner pages open on a dark banner, so the strip around the bar starts navy there.
-  const onBanner = pathname !== "/" && !scrolled;
+  const solid = pathname !== "/" || scrolled;
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 py-3 transition-colors duration-250 md:py-4",
-        onBanner ? "bg-navy-800" : "bg-transparent",
+        "sticky top-0 z-50 border-b transition-colors duration-250",
+        solid ? "border-border bg-cream text-navy-800" : "border-white/20 bg-transparent text-white",
       )}
     >
-      <div className="wrap">
-        <div className="flex h-14 items-center justify-between gap-4 rounded-2xl bg-white pr-2 pl-4 shadow-card md:h-16 md:pr-3 md:pl-5">
-          <Link to="/" aria-label="Ganadeep Sai Tours & Travels, home" className="shrink-0">
-            <img
-              src="/brand/logo-horizontal.svg"
-              alt="Ganadeep Sai Tours & Travels"
-              width={200}
-              height={44}
-              className="h-9 w-auto md:h-11"
-            />
-          </Link>
+      <div className="wrap flex h-20 items-center justify-between gap-2 sm:gap-4 md:h-24">
+        <Link to="/" aria-label="Ganadeep Sai Tours & Travels, home" className="shrink-0">
+          <img
+            src={solid ? "/brand/logo-horizontal.svg" : "/brand/logo-horizontal-white.svg"}
+            alt="Ganadeep Sai Tours & Travels"
+            width={200}
+            height={44}
+            className="h-10 w-auto md:h-12 xl:h-16"
+          />
+        </Link>
 
-          {/* The logo is the way home, so the bar carries the other five links. */}
-          <nav aria-label="Primary" className="hidden gap-1 nav:flex">
-            {navLinks.slice(1).map((link) => (
-              <NavLink
-                key={link.to}
-                to={link.to}
-                className={({ isActive }) =>
-                  cn(
-                    "rounded-btn px-3 py-2 text-sm font-semibold transition-colors duration-200",
-                    isActive ? "bg-navy-800 text-white" : "text-navy-800 hover:bg-muted",
-                  )
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2 md:gap-4">
-            <p className="hidden text-right whitespace-nowrap xl:block">
-              <span className="flex items-center justify-end gap-1.5 text-sm text-muted-foreground">
-                <span aria-hidden="true" className="size-2 rounded-full bg-green-600" />
-                {site.hoursShort}
-              </span>
-              <span className="block text-base leading-tight font-bold text-navy-800 tabular-nums">
-                {site.primaryPhone}
-              </span>
-            </p>
-            <a
-              href={callLink()}
-              className={buttonVariants({ variant: "gold" })}
-              aria-label={`Call Ganadeep Sai Tours on ${site.primaryPhone}`}
+        <nav
+          aria-label="Primary"
+          className={cn(
+            "hidden items-center rounded-full border p-1 nav:flex",
+            solid ? "border-border bg-white" : "border-white/25 bg-navy-950/40 backdrop-blur",
+          )}
+        >
+          {navLinks.map((link) => (
+            <NavLink
+              key={link.to}
+              to={link.to}
+              end={link.to === "/"}
+              className={({ isActive }) =>
+                cn(
+                  "rounded-full px-2.5 py-2 text-sm font-semibold transition-colors duration-200 xl:px-5 xl:text-base",
+                  isActive
+                    ? solid
+                      ? "bg-navy-800 text-white"
+                      : "bg-white text-navy-800"
+                    : "hover:bg-current/10",
+                )
+              }
             >
-              <Phone aria-hidden="true" />
-              <span className="max-sm:hidden">Call now</span>
-              <span className="sm:hidden">Call</span>
-            </a>
+              {link.label}
+            </NavLink>
+          ))}
+        </nav>
+
+        <div className="flex items-center justify-end gap-2 md:gap-4">
+          <a href={callLink()} className="hidden text-sm font-medium whitespace-nowrap tabular-nums underline-offset-4 hover:underline xl:block">
+            {site.primaryPhone}
+          </a>
+          <a
+            href={callLink()}
+            className={cn(buttonVariants({ variant: "gold" }), "max-sm:px-3 xl:h-12 xl:px-6 xl:text-base")}
+            aria-label={`Call Ganadeep Sai Tours on ${site.primaryPhone}`}
+          >
+            <Phone aria-hidden="true" />
+            <span className="max-sm:hidden">Call now</span>
+            <span className="sm:hidden">Call</span>
+          </a>
 
           <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <button
@@ -85,7 +87,7 @@ export function Navbar() {
               onClick={() => setMenuOpen(true)}
               aria-label="Open menu"
               aria-expanded={menuOpen}
-              className="flex size-10 cursor-pointer items-center justify-center rounded-btn text-navy-800 hover:bg-muted nav:hidden"
+              className="flex size-10 cursor-pointer items-center justify-center rounded-btn hover:bg-current/10 nav:hidden"
             >
               <Menu className="size-6" aria-hidden="true" />
             </button>
@@ -130,7 +132,6 @@ export function Navbar() {
               </div>
             </SheetContent>
           </Sheet>
-          </div>
         </div>
       </div>
     </header>

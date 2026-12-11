@@ -1,4 +1,5 @@
 @import "@fontsource-variable/instrument-sans";
+@import "@fontsource/instrument-serif/400.css";
 @import "@fontsource/instrument-serif/400-italic.css";
 @import "tailwindcss";
 
@@ -14,6 +15,8 @@
   --text-44: 2.75rem;
   --text-44--line-height: 1.1;
   --shadow-card: 0 20px 50px -20px rgb(0 0 0 / 0.45);
+  --text-96: 6rem;
+  --text-96--line-height: 1;
   --text-28: 1.75rem;
   --text-28--line-height: 1.1;
   --text-40: 2.5rem;
@@ -28,7 +31,7 @@
   --breakpoint-nav: 56.25rem;
   --breakpoint-fab: 85rem;
   --font-accent: "Instrument Serif", Georgia, serif;
-  --font-display: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Brand navy scale — primary #0B1F3A */
@@ -53,11 +56,11 @@
   --color-gold-600: #a9861f;
   --color-gold-700: #86681a;
 
-  --color-cream: #f8f6f1;
+  --color-cream: #f4f3ef;
   --color-ink: #1a1a1a;
 
   /* shadcn semantic tokens (Tailwind v4 CSS-first) */
-  --color-background: #f8f6f1;
+  --color-background: #f4f3ef;
   --color-foreground: #1a1a1a;
   --color-card: #ffffff;
   --color-card-foreground: #1a1a1a;
@@ -67,13 +70,13 @@
   --color-primary-foreground: #f8f6f1;
   --color-secondary: #eef2f7;
   --color-secondary-foreground: #0b1f3a;
-  --color-muted: #ece9e0;
-  --color-muted-foreground: #475063;
+  --color-muted: #eae8e1;
+  --color-muted-foreground: #565049;
   --color-accent: #c9a227;
   --color-accent-foreground: #0b1f3a;
   --color-destructive: #dc2626;
   --color-destructive-foreground: #ffffff;
-  --color-border: #e3ddd0;
+  --color-border: #ddd9cf;
   --color-input: #e3ddd0;
   --color-ring: #c9a227;
 
@@ -110,6 +113,14 @@
     background: var(--color-gold-500);
     color: var(--color-navy-950);
   }
+}
+
+/* Outside the layers, so it wins over font-bold utilities: the serif has one weight. */
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 @utility no-scrollbar {

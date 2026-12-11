@@ -5,7 +5,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
-      "font-size": [{ text: ["15", "22", "28", "30", "40", "44", "56", "72"] }],
+      "font-size": [{ text: ["15", "22", "28", "30", "40", "44", "56", "72", "96"] }],
       rounded: [{ rounded: ["btn"] }],
     },
   },
