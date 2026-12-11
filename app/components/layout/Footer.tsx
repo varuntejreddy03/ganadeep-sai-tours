@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Heart, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router";
 import { navLinks, site } from "../../data/site";
 import { services } from "../../data/services";
@@ -236,6 +236,34 @@ export function Footer() {
             </Link>
           </div>
         </div>
+      </div>
+
+      {/* Builder credit */}
+      <div className="border-t border-white/10">
+        <p className="flex items-center justify-center gap-1.5 px-4 py-4 text-sm text-white/70">
+          Made with
+          <Heart
+            className="h-4 w-4 fill-red-500 text-red-500"
+            aria-hidden="true"
+          />
+          <span className="sr-only">love</span>
+          by
+          <a
+            href="https://www.staffarc.in/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 font-semibold text-orange-400 transition-colors hover:text-orange-300 hover:underline hover:underline-offset-4"
+          >
+            <img
+              src="https://www.staffarc.in/images/Staffarc-logo.png"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              className="h-9 w-auto"
+            />
+            StaffArc
+          </a>
+        </p>
       </div>
     </footer>
   );
