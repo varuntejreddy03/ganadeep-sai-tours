@@ -1,6 +1,7 @@
 import type { MetaFunction } from "react-router";
 import { CtaBanner } from "../components/sections/CtaBanner";
 import { FleetCarousel } from "../components/sections/FleetCarousel";
+import { Intro } from "../components/sections/Intro";
 import { Hero } from "../components/sections/Hero";
 import { HowItWorks } from "../components/sections/HowItWorks";
 import { PackagesGrid } from "../components/sections/PackagesGrid";
@@ -62,6 +63,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
+      <Intro />
       
       <ServicesGrid />
       <FleetCarousel />

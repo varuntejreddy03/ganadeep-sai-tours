@@ -10,14 +10,14 @@ export function CtaBanner() {
     <section className="bg-navy-800 py-18 text-center text-white md:py-28">
       <div className="wrap">
         <Reveal>
-          <h2 className="text-30 font-bold text-white md:text-44">Book your next trip</h2>
+          <h2 className="text-44 text-white md:text-72">Book your next trip</h2>
         </Reveal>
         <Reveal delay={60} className="mt-10 flex flex-col items-center justify-center gap-3 lg:flex-row lg:gap-10">
           {site.phones.map((phone) => (
             <a
               key={phone}
               href={telLink(phone)}
-              className="inline-flex items-center gap-3 font-display text-28 font-bold whitespace-nowrap tabular-nums underline-offset-8 hover:underline md:text-40"
+              className="inline-flex items-center gap-3 font-sans text-28 font-bold whitespace-nowrap tabular-nums underline-offset-8 hover:underline md:text-40"
             >
               <Phone className="size-6 text-gold-300 md:size-8" aria-hidden="true" />
               {phone}

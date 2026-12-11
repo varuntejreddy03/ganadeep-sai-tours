@@ -20,7 +20,7 @@ export function SectionHeading({
         align === "center" ? "justify-center text-center" : "justify-between text-left",
       )}
     >
-      <h2 className={cn("text-30 font-bold md:text-44", dark ? "text-white" : "text-navy-800")}>
+      <h2 className={cn("text-40 md:text-56", dark ? "text-white" : "text-navy-800")}>
         {title}
       </h2>
       {children}

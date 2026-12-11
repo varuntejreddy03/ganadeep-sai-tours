@@ -113,8 +113,8 @@ export function QuickEnquiry() {
   );
 
   return (
-    <div className="rounded-2xl bg-white p-4 shadow-card sm:p-6">
-      <h2 className="mb-4 text-22 font-bold">Book your cab</h2>
+    <div className="rounded-2xl bg-white p-4 border border-border sm:p-8">
+      <h2 className="mb-4 text-30">Book your cab</h2>
       <form onSubmit={handleSubmit(onSubmit)} aria-label="Get a fare on WhatsApp" noValidate>
         <fieldset className="mb-4">
           <legend className="sr-only">Trip type</legend>

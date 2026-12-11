@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { services } from "../../data/services";
@@ -29,62 +28,11 @@ export function ServicesGrid() {
   return (
     <section className="bg-navy-800 py-18 text-white md:py-28">
       <div className="wrap">
-        <SectionHeading dark title="What we drive for you" />
-        <div className="grid gap-14 lg:grid-cols-2">
-          <ol className="max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-3 max-lg:gap-y-6 md:max-lg:grid-cols-4">
-            {services.map((service, index) => (
-              <li key={service.slug}>
-                <Reveal delay={index * 60} className="h-full">
-                  <Link
-                    to={`/services/${service.slug}`}
-                    onMouseEnter={() => show(index)}
-                    onFocus={() => show(index)}
-                    className="group relative flex h-full flex-col gap-2 lg:flex-row lg:items-center lg:gap-4 lg:border-t lg:border-white/15 lg:py-4"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "absolute -top-px left-0 hidden h-0.5 w-full origin-left bg-gold-500 transition-transform duration-200 lg:block",
-                        index === active ? "scale-x-100" : "scale-x-0",
-                      )}
-                    />
-                    <span aria-hidden="true" className="self-start pt-1 font-mono text-sm text-gold-300/80 max-lg:hidden">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="grow">
-                      <span
-                        className={cn(
-                          "block text-base leading-snug font-semibold transition-colors duration-200 lg:text-xl",
-                          index === active && "lg:text-gold-300",
-                        )}
-                      >
-                        {service.title}
-                      </span>
-                      <span className="block text-sm text-white/80 max-lg:mt-1 lg:text-15">{service.line}</span>
-                    </span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      className={cn(
-                        "size-5 shrink-0 text-gold-300 transition duration-200 max-lg:hidden",
-                        index === active ? "translate-x-1" : "opacity-0",
-                      )}
-                    />
-                    <img
-                      src={sized(service.image, 500)}
-                      alt=""
-                      width={400}
-                      height={300}
-                      loading="lazy"
-                      className="graded order-first aspect-4/3 w-full rounded-btn object-cover lg:hidden"
-                    />
-                  </Link>
-                </Reveal>
-              </li>
-            ))}
-          </ol>
+        <SectionHeading dark align="center" title="What we drive for you" />
+        <div className="relative">
           <div
             ref={panel}
-            className="relative hidden overflow-hidden rounded-2xl bg-navy-600 lg:block"
+            className="absolute top-1/2 left-0 hidden aspect-3/4 w-64 -translate-y-1/2 overflow-hidden bg-navy-600 xl:block"
           >
             {services.map((service, index) => (
               <img
@@ -102,6 +50,30 @@ export function ServicesGrid() {
               />
             ))}
           </div>
+          <ul className="mx-auto max-w-xl text-center">
+            {services.map((service, index) => (
+              <li key={service.slug}>
+                <Reveal delay={index * 60}>
+                  <Link
+                    to={`/services/${service.slug}`}
+                    onMouseEnter={() => show(index)}
+                    onFocus={() => show(index)}
+                    className="block py-3"
+                  >
+                    <span
+                      className={cn(
+                        "block font-display text-30 leading-tight transition-colors duration-200 md:text-44",
+                        index === active && "lg:text-gold-300",
+                      )}
+                    >
+                      {service.title}
+                    </span>
+                    <span className="block text-sm text-white/75">{service.line}</span>
+                  </Link>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
