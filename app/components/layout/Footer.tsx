@@ -83,8 +83,8 @@ export function Footer() {
   return (
     <footer className="bg-navy-800 pb-14 text-white md:pb-0">
       <div className="wrap">
-        <div className="grid gap-10 border-t border-white/15 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
+        <div className="grid grid-cols-2 gap-x-4 gap-y-10 border-t border-white/15 py-12 md:py-14 lg:grid-cols-4 lg:gap-10">
+        <div className="col-span-2 md:col-span-1">
           <Link to="/" aria-label="Ganadeep Sai Tours & Travels, home">
             <img
               src="/brand/logo-horizontal-white.svg"
@@ -157,7 +157,7 @@ export function Footer() {
           </ul>
         </nav>
 
-        <div>
+        <div className="col-span-2 md:col-span-1">
           <h3 className="text-base font-bold text-white">
             Contact
           </h3>

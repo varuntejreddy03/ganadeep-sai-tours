@@ -47,7 +47,7 @@ export function FleetCard({ vehicle, detailed }: { vehicle: FleetVehicle; detail
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Ask fare on WhatsApp for the ${vehicle.name}`}
-            className="ml-auto inline-flex items-center gap-1 py-1 font-semibold whitespace-nowrap transition-colors duration-200 hover:text-gold-700"
+            className="ml-auto inline-flex items-center gap-1 py-1 font-semibold whitespace-nowrap transition-colors duration-200 hover:text-gold-700 max-md:order-last max-md:mt-1 max-md:h-12 max-md:w-full max-md:justify-center max-md:rounded-btn max-md:border max-md:border-navy-800"
           >
             Ask fare
             <ArrowRight className="size-4" aria-hidden="true" />

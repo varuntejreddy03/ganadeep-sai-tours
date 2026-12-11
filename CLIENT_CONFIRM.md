@@ -38,9 +38,9 @@ Nothing below is on the site as a proven fact. Placeholders need a yes, a correc
 - Clean photos (`REPLACE_WITH_CLEAN_PHOTO`): Sedan, SUV, Innova Crysta, Tempo Traveller, Urbania, Mini Bus.
   The current ones are free web photos that show number plates, stickers or other operators' lettering,
   and the Urbania card shows a Force Traveller.
-- Hero photo: a bright, sharp Hyderabad or car-on-road shot at golden hour. Now: Hussain Sagar sunset (Wikimedia).
+- Hero photo: a bright, sharp Hyderabad or car-on-road shot at golden hour. Now: Outer Ring Road light trails at night (Wikimedia).
 - Service photos, all free web stand-ins that should become the business's own:
-  local (taxi with a visible plate), outstation (Outer Ring Road at night), airport (a different city's terminal, not RGIA),
+  local (taxi with a visible plate), outstation (Outer Ring Road from above), airport (a different city's terminal, not RGIA),
   tempo traveller, tours (Golconda Fort), pilgrimage (bus on the Tirumala road), corporate (a plain white sedan, not at an office),
   wedding (a decorated car photographed outside India).
 - Tour photos: Yadagirigutta now shows the old gopuram; confirm it is acceptable or send a current photo. Ramoji is still soft.

@@ -31,15 +31,15 @@ export function ServicesGrid() {
       <div className="wrap">
         <SectionHeading dark title="What we drive for you" />
         <div className="grid gap-14 lg:grid-cols-2">
-          <ol>
+          <ol className="max-lg:grid max-lg:grid-cols-2 max-lg:gap-x-3 max-lg:gap-y-6 md:max-lg:grid-cols-4">
             {services.map((service, index) => (
               <li key={service.slug}>
-                <Reveal delay={index * 60}>
+                <Reveal delay={index * 60} className="h-full">
                   <Link
                     to={`/services/${service.slug}`}
                     onMouseEnter={() => show(index)}
                     onFocus={() => show(index)}
-                    className="group relative flex items-center gap-4 border-t border-white/15 py-4"
+                    className="group relative flex h-full flex-col gap-2 lg:flex-row lg:items-center lg:gap-4 lg:border-t lg:border-white/15 lg:py-4"
                   >
                     <span
                       aria-hidden="true"
@@ -48,19 +48,19 @@ export function ServicesGrid() {
                         index === active ? "scale-x-100" : "scale-x-0",
                       )}
                     />
-                    <span aria-hidden="true" className="self-start pt-1 font-mono text-sm text-gold-300/80">
+                    <span aria-hidden="true" className="self-start pt-1 font-mono text-sm text-gold-300/80 max-lg:hidden">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <span className="grow">
                       <span
                         className={cn(
-                          "block text-xl font-semibold transition-colors duration-200",
+                          "block text-base leading-snug font-semibold transition-colors duration-200 lg:text-xl",
                           index === active && "lg:text-gold-300",
                         )}
                       >
                         {service.title}
                       </span>
-                      <span className="block text-15 text-white/80">{service.line}</span>
+                      <span className="block text-sm text-white/80 max-lg:mt-1 lg:text-15">{service.line}</span>
                     </span>
                     <ArrowRight
                       aria-hidden="true"
@@ -72,10 +72,10 @@ export function ServicesGrid() {
                     <img
                       src={sized(service.image, 500)}
                       alt=""
-                      width={80}
-                      height={64}
+                      width={400}
+                      height={300}
                       loading="lazy"
-                      className="graded h-16 w-20 shrink-0 rounded-btn object-cover lg:hidden"
+                      className="graded order-first aspect-4/3 w-full rounded-btn object-cover lg:hidden"
                     />
                   </Link>
                 </Reveal>

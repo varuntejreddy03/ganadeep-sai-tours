@@ -61,22 +61,10 @@ export const photoCredits = [
     "url": "https://commons.wikimedia.org/wiki/File:Araku_Valley,_Visakhapatnam.jpg"
   },
   {
-    "title": "Budhha Statue at Hussain Sagar Lake Hyderabad",
-    "author": "Kavali Chandrakanth KCK",
-    "license": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Budhha_Statue_at_Hussain_Sagar_Lake_Hyderabad.jpg"
-  },
-  {
     "title": "AC Taxi (25 February 2024)",
     "author": "This photograph is created by Sbb1413. All photographs creat",
     "license": "CC BY 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:AC_Taxi_(25_February_2024).jpg"
-  },
-  {
-    "title": "Long Exposure shot of Nehru Outer ring road towards RGIA",
-    "author": "iMahesh",
-    "license": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Long_Exposure_shot_of_Nehru_Outer_ring_road_towards_RGIA.jpg"
   },
   {
     "title": "Dum Dum Airport, Domestic terminal",
@@ -131,5 +119,17 @@ export const photoCredits = [
     "author": "Adityamadhav83",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Yadagirigutta_temple_main_Gopuram.jpg"
+  },
+  {
+    "title": "Long Exposure shot of Nehru Outer ring road towards Gachibowli",
+    "author": "iMahesh",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Long_Exposure_shot_of_Nehru_Outer_ring_road_towards_Gachibowli.jpg"
+  },
+  {
+    "title": "Hyderabad Outer Ring Road",
+    "author": "Saikanth Krishna",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Hyderabad_Outer_Ring_Road.jpg"
   }
 ];

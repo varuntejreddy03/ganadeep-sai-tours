@@ -20,12 +20,12 @@ export function PackagesGrid() {
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </SectionHeading>
-        <div className="grid auto-rows-72 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid auto-rows-56 grid-cols-2 gap-3 sm:auto-rows-72 sm:gap-4 lg:grid-cols-4">
           {packages.slice(0, 5).map((pkg, index) => (
             <Reveal
               key={pkg.slug}
               delay={index * 60}
-              className={cn(index === 0 && "sm:col-span-2 lg:row-span-2")}
+              className={cn(index === 0 && "col-span-2 lg:row-span-2")}
             >
               <a
                 href={buildWhatsAppLink(`Hi, I want to ask the fare for the ${pkg.title} tour.`)}
@@ -36,7 +36,7 @@ export function PackagesGrid() {
                 <img
                   src={sized(pkg.image, 500)}
                   srcSet={srcSet(pkg.image)}
-                  sizes={index === 0 ? "(min-width: 1024px) 590px, 100vw" : "(min-width: 1024px) 288px, (min-width: 640px) 50vw, 100vw"}
+                  sizes={index === 0 ? "(min-width: 1024px) 590px, 100vw" : "(min-width: 1024px) 288px, 50vw"}
                   alt={pkg.imageAlt}
                   width={960}
                   height={640}
@@ -47,14 +47,14 @@ export function PackagesGrid() {
                   aria-hidden="true"
                   className="absolute inset-x-0 bottom-0 h-9/20 bg-gradient-to-t from-navy-950 via-navy-950/70 to-transparent"
                 />
-                <span className="relative flex h-full flex-col items-start justify-end p-6">
+                <span className="relative flex h-full flex-col items-start justify-end p-3 sm:p-6">
                   <span className="mb-auto rounded-full bg-white px-3 py-1 text-sm font-semibold text-navy-800">
                     {pkg.duration}
                   </span>
-                  <span className={cn("font-bold text-white", index === 0 ? "text-28" : "text-xl")}>
+                  <span className={cn("font-bold text-white", index === 0 ? "text-28" : "text-base leading-snug sm:text-xl")}>
                     {pkg.title}
                   </span>
-                  <span className="flex w-full items-center justify-between gap-3 text-sm">
+                  <span className="flex w-full flex-wrap items-center justify-between gap-x-3 text-sm">
                     <span className="text-white">
                       {pkg.startingPrice ? `From ₹${pkg.startingPrice.toLocaleString("en-IN")}` : ""}
                     </span>

@@ -64,8 +64,8 @@ export const services: Service[] = [
     icon: Route,
     // TODO: replace with client photos
     image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Long_Exposure_shot_of_Nehru_Outer_ring_road_towards_RGIA.jpg/1280px-Long_Exposure_shot_of_Nehru_Outer_ring_road_towards_RGIA.jpg",
-    imageAlt: "Highway at night with light trails",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Hyderabad_Outer_Ring_Road.jpg/1280px-Hyderabad_Outer_Ring_Road.jpg",
+    imageAlt: "Hyderabad Outer Ring Road seen from above",
     included: [
       "One-way drops and round trips from Hyderabad",
       "Per-km fare with minimum distance per day, quoted upfront",
