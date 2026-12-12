@@ -1,7 +1,8 @@
 import type { MetaFunction } from "react-router";
 import { FleetCarousel } from "../components/sections/FleetCarousel";
+import { Gallery } from "../components/sections/Gallery";
 import { Hero } from "../components/sections/Hero";
-import { ReviewsGalleryBook } from "../components/sections/ReviewsGalleryBook";
+import { ReviewsAndBook } from "../components/sections/ReviewsAndBook";
 import { ServiceTiles } from "../components/sections/ServiceTiles";
 import { TourTiles } from "../components/sections/TourTiles";
 import { VisitUs } from "../components/sections/VisitUs";
@@ -68,7 +69,8 @@ export default function Home() {
       <FleetCarousel />
       <TourTiles />
       <WhyUs />
-      <ReviewsGalleryBook />
+      <Gallery />
+      <ReviewsAndBook />
       <VisitUs />
     </>
   );

@@ -24,7 +24,7 @@ const enquirySchema = z.object({
   drop: z.string().trim().min(1, "Tell us where you are going"),
   date: travelDate,
   time: z.string().min(1, "Choose a pickup time"),
-  passengers: z.number().int().min(1).max(20),
+  passengers: z.number().int().min(1).max(22),
 });
 
 type EnquiryValues = z.infer<typeof enquirySchema>;
@@ -231,7 +231,7 @@ export function QuickEnquiry() {
                   <button
                     type="button"
                     aria-label="More passengers"
-                    disabled={value >= 20}
+                    disabled={value >= 22}
                     onClick={() => onChange(value + 1)}
                     className="flex size-12 cursor-pointer items-center justify-center rounded-btn disabled:cursor-default disabled:opacity-30"
                   >
