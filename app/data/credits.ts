@@ -25,12 +25,6 @@ export const photoCredits = [
     "url": "https://commons.wikimedia.org/wiki/File:Force_Traveller_Luxury.jpg"
   },
   {
-    "title": "Force Traveller, Leh-Manali Highway",
-    "author": "Yann Forget",
-    "license": "CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Force_Traveller,_Leh-Manali_Highway.jpg"
-  },
-  {
     "title": "Private Bus Asanang Tura Oct24 A7CR 03808",
     "author": "Timothy A. Gonsalves",
     "license": "CC BY-SA 4.0",
@@ -125,11 +119,5 @@ export const photoCredits = [
     "author": "Saikanth Krishna",
     "license": "CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Hyderabad_Outer_Ring_Road.jpg"
-  },
-  {
-    "title": "Road at sunset",
-    "author": "Rishabh Pandoh",
-    "license": "Unsplash License",
-    "url": "https://unsplash.com/photos/FyyVpLtwPgw"
   }
 ];

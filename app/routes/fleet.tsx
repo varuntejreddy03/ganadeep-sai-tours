@@ -12,7 +12,7 @@ import { PageHero } from "../components/shared/PageHero";
 const title =
   "Our Fleet | Ganadeep Sai Tours & Travels | Cabs & Tour Packages in Hyderabad";
 const description =
-  "Sedan, SUV, Innova Crysta, tempo traveller, Urbania and mini bus on hire in Hyderabad, AC vehicles with drivers. Filter by seats and enquire on Call or WhatsApp.";
+  "Sedan, Ertiga, Innova Crysta, tempo traveller, Force Urbania and 20 to 22 seaters on hire in Hyderabad, AC vehicles with drivers. Filter by seats and enquire on Call or WhatsApp.";
 const canonical = `${site.siteUrl}/fleet`;
 const ogImage = `${site.siteUrl}/og-image.png`;
 
@@ -72,7 +72,7 @@ export default function Fleet() {
       />
       <PageHero
         title="Vehicles for every group size"
-        text="From a sedan for four to a mini bus for twenty, all with drivers."
+        text="From a sedan for four to a 22 seater, all with drivers."
         image="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Toyota_Innova_Crysta_2.4_Z_front_right.jpg/1280px-Toyota_Innova_Crysta_2.4_Z_front_right.jpg"
         message="Hello Ganadeep Sai Tours, I want to hire a vehicle. Please share the options."
       />

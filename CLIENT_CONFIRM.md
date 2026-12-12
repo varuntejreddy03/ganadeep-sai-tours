@@ -47,10 +47,17 @@ Nothing below is on the site as a proven fact. Placeholders need a yes, a correc
 - Vehicle photos differ in framing and background; a colour filter cannot make them one shoot.
 
 ## Client redesign brief (2026-12-12)
-- **Real vehicle photos**: not received. Home hero, fleet and gallery still use stand-in photos (the Urbania and Tempo Traveller cards show the same kind of van). Send photos of the Force Urbania, Tempo Traveller, Innova Crysta, Ertiga/SUV, Sedan and Mini Bus, plus gallery shots, and we swap them in `app/data/fleet.ts` and `ReviewsGalleryBook.tsx`.
+- **Real vehicle photos**: only the Urbania received so far (see below).
 - **Customer reviews**: none given, so none shown. Add real ones (name and text) to `reviews` in `app/data/site.ts`. Do not add a star rating unless it matches their Google profile.
 - **Google reviews link**: currently a Google Maps search for the business (`reviewsUrl` in `app/data/site.ts`). Send the direct Google review link.
 - **Telugu text**: written by us for the client to check, in `app/data/telugu.ts`. Anything not listed there (tour details, inner page paragraphs) stays in English.
 - **Ertiga**: the brief lists it as its own vehicle; the site has it under SUV (6+1). Confirm.
 - **Tour list**: the brief shows Arunachalam, Sabarimala, Rameswaram, Kerala and Karnataka tours. The site has our own eight tours; confirm which to offer and send photos.
 - **Email** on the site is still the unconfirmed one (see above).
+
+## Client changes (2026-12-12, second round)
+- Urbania photo received and used (`public/vehicles/`). Still needed: Sedan, Ertiga, Innova, Tempo Traveller, 20 and 22 seater photos.
+- "Final approved logo": the site uses the logo we already have. The reference design shows a different one (gold van). Ask for the approved logo file.
+- Gallery photos other than the Urbania are free-licensed (see /photo-credits). We did not copy photos from Google search, which are usually copyrighted.
+- Their list skips items 8 and 9. Ask if anything is missing.
+- Home hero: the client's Urbania photo placed on an AI-generated (Gemini) road and hills (`public/hero/`). The setting and the seats seen through the windscreen are generated. Ask the client to approve it.

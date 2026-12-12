@@ -18,8 +18,7 @@ import { callLink } from "./lib/whatsapp";
 import "./app.css";
 import { LazyMotion, MotionConfig } from "motion/react";
 import { LanguageProvider } from "./lib/i18n";
-import { HERO_PHOTO } from "./data/photos";
-import { sized } from "./lib/image";
+import { HERO } from "./data/photos";
 import fontUrl from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 
 // TODO: replace with client photos
@@ -32,14 +31,8 @@ export const links: LinksFunction = () => [
   { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
   { rel: "manifest", href: "/manifest.webmanifest" },
   { rel: "preconnect", href: "https://images.unsplash.com" },
-  {
-    rel: "preload",
-    as: "image",
-    imageSrcSet: [960, 1280, 1920]
-      .map((width) => `${sized(HERO_PHOTO, width as 960)} ${width}w`)
-      .join(", "),
-    imageSizes: "100vw",
-  },
+  { rel: "preload", as: "image", imageSrcSet: HERO.wide, imageSizes: "100vw", media: "(min-width: 1024px)" },
+  { rel: "preload", as: "image", imageSrcSet: HERO.tall, imageSizes: "100vw", media: "(max-width: 1023.98px)" },
   { rel: "preload", as: "font", type: "font/woff2", href: fontUrl, crossOrigin: "anonymous" },
 ];
 

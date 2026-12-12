@@ -40,11 +40,14 @@ export const te: Record<string, string> = {
   "Seater (AC)": "సీటర్ (ఏసీ)",
   "On request": "కోరిక మేరకు",
   Sedan: "సెడాన్",
-  SUV: "ఎస్‌యూవీ",
+  Ertiga: "ఎర్టిగా",
   "Innova Crysta": "ఇన్నోవా క్రిస్టా",
   "Tempo Traveller": "టెంపో ట్రావెలర్",
   Urbania: "అర్బానియా",
-  "Mini Bus": "మినీ బస్",
+  "20 & 22 Seater": "20 & 22 సీటర్",
+  "Travel & Vehicle Gallery": "ప్రయాణ & వాహన గ్యాలరీ",
+  "The Urbania is our own vehicle. Other vehicle photos are representative.":
+    "అర్బానియా మా సొంత వాహనం. ఇతర వాహనాల ఫోటోలు నమూనా మాత్రమే.",
   "Previous vehicles": "ముందు వాహనాలు",
   "Next vehicles": "తర్వాతి వాహనాలు",
   // Tours

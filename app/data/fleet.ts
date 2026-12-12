@@ -32,8 +32,8 @@ export const fleet: FleetVehicle[] = [
   },
   {
     slug: "suv",
-    name: "SUV",
-    models: "Ertiga",
+    name: "Ertiga",
+    models: "Maruti Suzuki",
     seats: 6,
     seatsLabel: "6+1",
     bags: 3,
@@ -83,18 +83,15 @@ export const fleet: FleetVehicle[] = [
     bags: 12,
     ac: true,
     bestFor: "Weddings, corporate trips and guests.",
-    // TODO: replace with client photos
-    image:
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Force_Traveller%2C_Leh-Manali_Highway.jpg/1280px-Force_Traveller%2C_Leh-Manali_Highway.jpg",
-    imageAlt: "White Force passenger van (representative photo)",
+    image: "/vehicles/1280px-urbania.jpg",
+    imageAlt: "Our blue Force Urbania, front view",
     features: ["Air conditioning", "Premium interiors and comfortable seats", "Smooth, quiet ride", "Best for weddings and corporate groups"],
   },
   {
     slug: "mini-bus",
-    name: "Mini Bus",
-    onRequest: true,
-    seats: 20,
-    seatsLabel: "20+1",
+    name: "20 & 22 Seater",
+    seats: 22,
+    seatsLabel: "20 or 22",
     bags: 20,
     ac: true,
     bestFor: "School trips, outings and big family events.",
@@ -102,7 +99,7 @@ export const fleet: FleetVehicle[] = [
     image:
       "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Private_Bus_Asanang_Tura_Oct24_A7CR_03808.jpg/1280px-Private_Bus_Asanang_Tura_Oct24_A7CR_03808.jpg",
     imageAlt: "White Tata minibus",
-    features: ["Air conditioning", "Seats around 20 passengers", "Ample luggage space", "Available on request, book early"],
+    features: ["Air conditioning", "Seats 20 or 22 passengers", "Ample luggage space", "Book early for weekends and season"],
   },
 ];
 

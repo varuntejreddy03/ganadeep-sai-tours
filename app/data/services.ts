@@ -150,7 +150,7 @@ export const services: Service[] = [
     faqs: [
       {
         q: "How many people can a tempo traveller carry?",
-        a: "We have 12-seater and 17-seater tempo travellers. Tell us your group size and luggage and we will suggest the right one, for larger groups, ask about our mini bus.",
+        a: "We have 12-seater and 17-seater tempo travellers. Tell us your group size and luggage and we will suggest the right one, for larger groups, ask about our 20 or 22 seater.",
       },
       {
         q: "Is a tempo traveller good for a long outstation trip?",
